@@ -1,0 +1,68 @@
+{
+  "console_errors": [],
+  "page_errors": [],
+  "failed_requests": [],
+  "desktop": {
+    "title": "마진노트 — 마진율·배달앱 정산·손익분기 계산기",
+    "h": 1622,
+    "sw": 1280,
+    "iw": 1280,
+    "header": "rgb(15, 23, 42)",
+    "bg": "rgb(241, 245, 249)",
+    "detailsOpen": false,
+    "detailsSummary": "계산 기준 자세히 보기",
+    "tabs": [
+      "01 마진·원가",
+      "02 배달앱 정산",
+      "03 손익분기"
+    ],
+    "profit": "5,941",
+    "guides": 3,
+    "faq": 14,
+    "toc": 3,
+    "relCards": 7,
+    "banner": "guides/index.html",
+    "delivery": {
+      "result": "4,329원",
+      "sw": 1280,
+      "iw": 1280
+    },
+    "bep": {
+      "result": "9,454,545원",
+      "sw": 1280,
+      "iw": 1280
+    },
+    "detailsOpened": true
+  },
+  "guides_index": {
+    "cards": 7,
+    "sw": 1280,
+    "iw": 1280
+  },
+  "mobile": {
+    "h": 2342,
+    "sw": 390,
+    "iw": 390,
+    "profit": "5,941",
+    "detailsOpen": false,
+    "navVisible": [
+      "마진",
+      "배달",
+      "손익분기",
+      "계산식",
+      "정보 글"
+    ],
+    "overflowX": 0,
+    "delivery": {
+      "result": "4,329원",
+      "overflowX": 0
+    },
+    "bep": {
+      "result": "9,454,545원",
+      "overflowX": 0
+    }
+  },
+  "total_console_errors": 0,
+  "total_page_errors": 0,
+  "total_failed_requests": 0
+}
