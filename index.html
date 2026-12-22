@@ -235,7 +235,7 @@
               <div class="fields">
                 <div class="field">
                   <div class="field-label">
-                    <label for="m-price">판매가</label>
+                    <label for="m-price">판매가 (부가세 포함)</label>
                   </div>
                   <div class="box">
                     <input id="m-price" type="text" inputmode="numeric" value="10,000" data-money aria-describedby="m-price-help">
@@ -252,6 +252,7 @@
                 <div class="field">
                   <div class="field-label">
                     <label for="m-cost">재료·매입 원가</label>
+                    <span class="field-hint">한 건 재료비(포장재 포함)</span>
                   </div>
                   <div class="box">
                     <input id="m-cost" type="text" inputmode="numeric" value="3,000" data-money>
@@ -262,6 +263,7 @@
                 <div class="field">
                   <div class="field-label">
                     <label id="m-tax-label">과세 유형</label>
+                    <span class="field-hint">홈택스에서 확인</span>
                   </div>
                   <div class="segmented" role="radiogroup" aria-labelledby="m-tax-label">
                     <label><input type="radio" name="m-tax" value="general" checked><span>일반과세</span></label>
@@ -273,6 +275,7 @@
                 <div class="field" id="m-simple-field" hidden>
                   <div class="field-label">
                     <label for="m-simple-rate">간이과세 부가가치율</label>
+                    <span class="field-hint">음식점·소매 15%</span>
                   </div>
                   <div class="box">
                     <input id="m-simple-rate" type="text" inputmode="decimal" value="15" data-percent>
@@ -283,6 +286,7 @@
                 <div class="field">
                   <div class="field-label">
                     <label for="m-fee">카드·결제 수수료율</label>
+                    <span class="field-hint">정산서에 찍힌 수수료율</span>
                   </div>
                   <div class="box">
                     <input id="m-fee" type="text" inputmode="decimal" value="1.5" data-percent>
@@ -308,20 +312,20 @@
                 <span class="lb">건당 남는 돈</span>
               </div>
               <p class="result-main" data-result="margin" aria-live="polite"><span id="m-profit">5,941</span><span class="w">원</span></p>
-              <p class="res-sub" id="m-sub">판매가에서 부가세·수수료·원가 4,059원을 뺄 금액</p>
+              <p class="res-sub" id="m-sub">판매가에서 부가세·수수료·원가 4,059원을 뺀 금액</p>
 
               <div class="kv">
-                <div><div class="k">실마진율</div><div class="v" id="m-margin">59.4%</div></div>
+                <div><div class="k">남는 비율</div><div class="v" id="m-margin">59.4%</div></div>
                 <div><div class="k">원가율</div><div class="v" id="m-costrate">30.0%</div></div>
               </div>
 
               <div class="tbl">
                 <div class="tr th"><span class="k">항목</span><span class="r">기준</span><span class="v">금액</span></div>
-                <div class="tr"><span class="k">판매가</span><span class="r">포함</span><span class="v" id="m-row-price">10,000원</span></div>
-                <div class="tr"><span class="k">부가세</span><span class="r">1/11</span><span class="v minus" id="m-row-vat">−909원</span></div>
-                <div class="tr"><span class="k" id="m-row-fee-k">카드·결제 수수료 (1.5%)</span><span class="r">승인액</span><span class="v minus" id="m-row-fee">−150원</span></div>
-                <div class="tr"><span class="k">재료·매입 원가</span><span class="r">매입</span><span class="v minus" id="m-row-cost">−3,000원</span></div>
-                <div class="tr sum"><span class="k">공제 합계</span><span class="r">부가·수수</span><span class="v" id="m-row-total">1,059원</span></div>
+                <div class="tr"><span class="k">판매가</span><span class="r">부가세 포함</span><span class="v" id="m-row-price">10,000원</span></div>
+                <div class="tr"><span class="k">부가세</span><span class="r">판매가÷11</span><span class="v minus" id="m-row-vat">−909원</span></div>
+                <div class="tr"><span class="k" id="m-row-fee-k">카드·결제 수수료 (1.5%)</span><span class="r">결제금액</span><span class="v minus" id="m-row-fee">−150원</span></div>
+                <div class="tr"><span class="k">재료·매입 원가</span><span class="r">사온 금액</span><span class="v minus" id="m-row-cost">−3,000원</span></div>
+                <div class="tr sum"><span class="k">부가세·수수료 합계</span><span class="r"></span><span class="v" id="m-row-total">1,059원</span></div>
               </div>
 
               <div class="insight" id="m-insight"></div>
@@ -357,7 +361,7 @@
               <div class="fields">
                 <div class="field">
                   <div class="field-label">
-                    <label for="d-price">메뉴 판매가</label>
+                    <label for="d-price">메뉴 판매가 (부가세 포함)</label>
                   </div>
                   <div class="box">
                     <input id="d-price" type="text" inputmode="numeric" value="15,000" data-money>
@@ -373,19 +377,20 @@
                 <div class="field">
                   <div class="field-label">
                     <label id="d-platform-label">배달앱</label>
+                    <span class="field-hint">고르면 수수료율이 채워져요</span>
                   </div>
                   <div class="segmented" role="radiogroup" aria-labelledby="d-platform-label">
                     <label><input type="radio" name="d-platform" value="baemin1" checked><span>배민배달</span></label>
                     <label><input type="radio" name="d-platform" value="coupang"><span>쿠팡이츠</span></label>
                     <label><input type="radio" name="d-platform" value="yogiyo"><span>요기요</span></label>
-                    <label><input type="radio" name="d-platform" value="custom"><span>직접</span></label>
+                    <label><input type="radio" name="d-platform" value="custom"><span>직접 입력</span></label>
                   </div>
                 </div>
 
                 <div class="f2">
                   <div class="field">
                     <div class="field-label">
-                      <label for="d-fee-rate">중개수수료율</label>
+                      <label for="d-fee-rate">배달앱 수수료율</label>
                     </div>
                     <div class="box">
                       <input id="d-fee-rate" type="text" inputmode="decimal" value="6.8" data-percent>
@@ -406,6 +411,7 @@
                 <div class="field">
                   <div class="field-label">
                     <label for="d-deliver">점주 부담 배달비</label>
+                    <span class="field-hint">고객 부담분은 빼고</span>
                   </div>
                   <div class="box">
                     <input id="d-deliver" type="text" inputmode="numeric" value="2,900" data-money>
@@ -422,6 +428,7 @@
                 <div class="field">
                   <div class="field-label">
                     <label id="d-fee-vat-label">수수료·배달비 부가세</label>
+                    <span class="field-hint">정산서에 부가세가 따로 있으면 그대로</span>
                   </div>
                   <div class="segmented" role="radiogroup" aria-labelledby="d-fee-vat-label">
                     <label><input type="radio" name="d-fee-vat" value="exclusive" checked><span>별도 10% 추가</span></label>
@@ -433,6 +440,7 @@
                   <div class="field">
                     <div class="field-label">
                       <label for="d-cost">재료 원가</label>
+                      <span class="field-hint">한 건 재료비</span>
                     </div>
                     <div class="box">
                       <input id="d-cost" type="text" inputmode="numeric" value="4,500" data-money>
@@ -442,6 +450,7 @@
                   <div class="field">
                     <div class="field-label">
                       <label id="d-tax-label">과세 유형</label>
+                      <span class="field-hint">홈택스에서 확인</span>
                     </div>
                     <div class="segmented" role="radiogroup" aria-labelledby="d-tax-label">
                       <label><input type="radio" name="d-tax" value="general" checked><span>일반</span></label>
@@ -454,6 +463,7 @@
                 <div class="field" id="d-simple-field" hidden>
                   <div class="field-label">
                     <label for="d-simple-rate">간이과세 부가가치율</label>
+                    <span class="field-hint">음식점·소매 15%</span>
                   </div>
                   <div class="box">
                     <input id="d-simple-rate" type="text" inputmode="decimal" value="15" data-percent>
@@ -463,11 +473,11 @@
               </div>
 
               <details class="subbox">
-                <summary>배달 메뉴 가격 역산</summary>
+                <summary>배달 메뉴 가격은 얼마? <span>매장과 같은 수익이 남는 가격</span></summary>
                 <div class="subbox-body">
                   <div class="subbox-grid">
                     <div class="field">
-                      <div class="field-label"><label for="d-store-price">매장 판매가</label></div>
+                      <div class="field-label"><label for="d-store-price">매장 판매가 (부가세 포함)</label></div>
                       <div class="box">
                         <input id="d-store-price" type="text" inputmode="numeric" value="12,000" data-money>
                         <span class="u">원</span>
@@ -503,20 +513,20 @@
               <p class="res-sub">통장 실수령 <span id="d-bank">10,193원</span>에서 원가·부가세까지 뺀 금액</p>
 
               <div class="kv">
-                <div><div class="k">실마진율</div><div class="v" id="d-margin">28.9%</div></div>
-                <div><div class="k">매출 대비 차감률</div><div class="v" id="d-take">32.0%</div></div>
+                <div><div class="k">남는 비율</div><div class="v" id="d-margin">28.9%</div></div>
+                <div><div class="k">수수료·배달비 뗀 비율</div><div class="v" id="d-take">32.0%</div></div>
               </div>
 
               <div class="tbl">
                 <div class="tr th"><span class="k">항목</span><span class="r">기준</span><span class="v">금액</span></div>
-                <div class="tr"><span class="k">주문금액</span><span class="r">포함</span><span class="v" id="d-row-price">15,000원</span></div>
-                <div class="tr"><span class="k" id="d-row-comm-k">중개수수료 (6.8%)</span><span class="r">주문액</span><span class="v minus" id="d-row-comm">−1,020원</span></div>
-                <div class="tr"><span class="k" id="d-row-pay-k">결제 수수료 (3.0%)</span><span class="r">주문액</span><span class="v minus" id="d-row-pay">−450원</span></div>
-                <div class="tr"><span class="k">점주 부담 배달비</span><span class="r">건당</span><span class="v minus" id="d-row-deliver">−2,900원</span></div>
+                <div class="tr"><span class="k">주문금액</span><span class="r">부가세 포함</span><span class="v" id="d-row-price">15,000원</span></div>
+                <div class="tr"><span class="k" id="d-row-comm-k">배달앱 수수료 (6.8%)</span><span class="r">주문금액</span><span class="v minus" id="d-row-comm">−1,020원</span></div>
+                <div class="tr"><span class="k" id="d-row-pay-k">결제 수수료 (3.0%)</span><span class="r">주문금액</span><span class="v minus" id="d-row-pay">−450원</span></div>
+                <div class="tr"><span class="k">점주 부담 배달비</span><span class="r">1건당</span><span class="v minus" id="d-row-deliver">−2,900원</span></div>
                 <div class="tr"><span class="k">수수료·배달비 부가세</span><span class="r">10%</span><span class="v minus" id="d-row-feevat">−437원</span></div>
                 <div class="tr sum"><span class="k">통장 실수령</span><span class="r">합계</span><span class="v" id="d-row-bank">10,193원</span></div>
-                <div class="tr"><span class="k">재료 원가</span><span class="r">매입</span><span class="v minus" id="d-row-cost">−4,500원</span></div>
-                <div class="tr"><span class="k">부가세</span><span class="r">1/11</span><span class="v minus" id="d-row-vat">−1,364원</span></div>
+                <div class="tr"><span class="k">재료 원가</span><span class="r">사온 금액</span><span class="v minus" id="d-row-cost">−4,500원</span></div>
+                <div class="tr"><span class="k">부가세</span><span class="r">주문액÷11</span><span class="v minus" id="d-row-vat">−1,364원</span></div>
               </div>
 
               <div class="insight" id="d-insight"></div>
@@ -573,20 +583,21 @@
                     </div>
                   </div>
                   <div class="field">
-                    <div class="field-label"><label for="b-etc">기타</label></div>
+                    <div class="field-label"><label for="b-etc">기타</label><span class="field-hint">POS·구독료·이자 등</span></div>
                     <div class="box">
                       <input id="b-etc" type="text" inputmode="numeric" value="200,000" data-money>
                       <span class="u">원</span>
                     </div>
                   </div>
                 </div>
-                <div class="sumline"><span>월 고정비 합계</span><strong id="b-fixed">5,200,000원</strong></div>
+                <div class="sumline"><span>매달 나가는 돈 합계 (고정비)</span><strong id="b-fixed">5,200,000원</strong></div>
               </div>
 
               <div class="fields">
                 <div class="field">
                   <div class="field-label">
                     <label for="b-var">평균 변동비율</label>
+                    <span class="field-hint">매출 대비 재료·수수료·포장 비율</span>
                   </div>
                   <div class="box">
                     <input id="b-var" type="text" inputmode="decimal" value="45" data-percent>
@@ -603,7 +614,7 @@
                 <div class="f2">
                   <div class="field">
                     <div class="field-label">
-                      <label for="b-ticket">평균 객단가</label>
+                      <label for="b-ticket">평균 주문 금액</label>
                     </div>
                     <div class="box">
                       <input id="b-ticket" type="text" inputmode="numeric" value="12,000" data-money>
@@ -613,6 +624,7 @@
                   <div class="field">
                     <div class="field-label">
                       <label for="b-days">월 영업일수</label>
+                      <span class="field-hint">실제 문 연 날</span>
                     </div>
                     <div class="box">
                       <input id="b-days" type="text" inputmode="numeric" value="26" data-money>
@@ -636,20 +648,20 @@
 
             <aside class="res" aria-label="손익분기 계산 결과">
               <div class="res-top">
-                <span class="lb">월 손익분기 매출</span>
+                <span class="lb">본전이 되는 월 매출</span>
               </div>
               <p class="result-main" data-result="bep" aria-live="polite"><span id="b-month">9,454,545</span><span class="w">원</span></p>
 
               <div class="kv">
-                <div><div class="k">공헌이익률</div><div class="v" id="b-margin">55.0%</div></div>
-                <div><div class="k">건당 공헌이익</div><div class="v" id="b-contrib">6,600원</div></div>
+                <div><div class="k">변동비 빼고 남는 비율</div><div class="v" id="b-margin">55.0%</div></div>
+                <div><div class="k">건당 남는 돈</div><div class="v" id="b-contrib">6,600원</div></div>
               </div>
 
               <div class="tbl">
                 <div class="tr th"><span class="k">항목</span><span class="r">기준</span><span class="v">금액</span></div>
                 <div class="tr sum"><span class="k">월 고정비</span><span class="r">합계</span><span class="v" id="b-row-fixed">5,200,000원</span></div>
                 <div class="tr"><span class="k">하루 최소 매출</span><span class="r">÷ 26일</span><span class="v" id="b-row-day">363,636원</span></div>
-                <div class="tr"><span class="k">하루 최소 주문</span><span class="r">객단가</span><span class="v" id="b-orders">31건</span></div>
+                <div class="tr"><span class="k">하루 최소 주문 수</span><span class="r">주문 1건</span><span class="v" id="b-orders">31건</span></div>
               </div>
 
               <div class="insight" id="b-insight"></div>
@@ -677,7 +689,7 @@
                     <a class="rg-card" href="guides/opening-discount-2026.html">
                       <span class="rg-tag">오픈·할인</span>
                       <strong class="rg-t">오픈 초기 할인·쿠폰 이벤트, 마진 남기면서 돌리는 기준</strong>
-                      <span class="rg-d">30% 할인은 공헌이익의 절반을 가져갑니다. 버거집 오픈 4주 예산과 중단 기준.</span>
+                      <span class="rg-d">30% 할인은 공헌이익(한 건에 남는 돈)의 절반을 가져갑니다. 버거집 오픈 4주 예산과 중단 기준.</span>
                       <span class="rg-go" aria-hidden="true">→</span>
                     </a>
                   </li>
@@ -716,9 +728,9 @@
                 <div><dt>일반과세 부가세</dt><dd>판매가 ÷ 11</dd></div>
                 <div><dt>간이 부가가치율</dt><dd>15~40%</dd></div>
                 <div><dt>카드 수수료</dt><dd>0.40~2%대</dd></div>
-                <div><dt>배달 중개</dt><dd>2.0~9.7%</dd></div>
+                <div><dt>배달앱 수수료</dt><dd>2.0~9.7%</dd></div>
                 <div><dt>수수료 부가세</dt><dd>별도 +10%</dd></div>
-                <div><dt>BEP 매출</dt><dd>고정비 ÷ (1−변동비율)</dd></div>
+                <div><dt>손익분기 매출</dt><dd>고정비 ÷ (1−변동비율)</dd></div>
               </dl>
             </aside>
           </section>
@@ -736,8 +748,8 @@
 
         <h3>계산식</h3>
         <div class="formula">
-          실수익 = 판매가 − 부가세 − 카드·결제 수수료 − 재료 원가<br>
-          실마진율 = 실수익 ÷ 판매가 × 100<br>
+          실수익(한 건에 남는 돈) = 판매가 − 부가세 − 카드·결제 수수료 − 재료 원가<br>
+          실마진율(남는 비율) = 실수익 ÷ 판매가 × 100<br>
           원가율 = 재료 원가 ÷ 판매가 × 100<br>
           <span class="muted">부가세(일반과세) = 판매가 × 10 ÷ 110 = 판매가 ÷ 11</span>
         </div>
@@ -795,14 +807,14 @@
 
       <article class="guide" id="guide-delivery">
         <h2>2. 배달앱 정산 — 통장에 들어오는 돈과 남는 돈은 다릅니다</h2>
-        <p>배달앱 정산서에 찍히는 금액은 주문금액에서 중개수수료, 결제대행 수수료, 점주 부담 배달비를 뺀 값입니다. 여기서 끝이 아니라 재료 원가와 부가세를 한 번 더 빼야 실제 남는 돈이 됩니다. 25,000원 주문이 10,000원도 안 남는 이유가 여기에 있습니다.</p>
+        <p>배달앱 정산서에 찍히는 금액은 주문금액에서 중개수수료(배달앱 수수료), 결제대행 수수료(카드 결제 수수료), 점주 부담 배달비를 뺀 값입니다. 여기서 끝이 아니라 재료 원가와 부가세를 한 번 더 빼야 실제 남는 돈이 됩니다. 25,000원 주문이 10,000원도 안 남는 이유가 여기에 있습니다.</p>
 
         <h3>계산식</h3>
         <div class="formula">
           수수료 부가세 = (중개수수료 + 결제대행 수수료 + 점주 부담 배달비) × 10%<br>
           통장 실수령액 = 주문금액 − 중개수수료 − 결제대행 수수료 − 점주 부담 배달비 − 수수료 부가세<br>
           최종 순이익 = 통장 실수령액 − 재료 원가 − 매출 부가세<br>
-          실마진율 = 최종 순이익 ÷ 주문금액 × 100
+          실마진율(남는 비율) = 최종 순이익 ÷ 주문금액 × 100
         </div>
 
         <h3>플랫폼별 요율</h3>
@@ -827,9 +839,9 @@
 
         <h3>배달 메뉴 가격을 정하는 법</h3>
         <ul>
-          <li>매장 가격을 그대로 올리지 마세요. 중개수수료·결제 수수료·배달비·부가세를 합치면 주문금액의 20~35%가 빠집니다. 배달 전용 메뉴를 따로 두고, 매장 순수익과 같아지는 가격(계산기 역산 기준)을 쓰세요.</li>
+          <li>매장 가격을 그대로 올리지 마세요. 중개수수료·결제 수수료·배달비·부가세를 합치면 주문금액의 20~35%가 빠집니다. 배달 전용 메뉴를 따로 두고, 매장 순수익과 같아지는 가격(계산기의 배달 메뉴 가격 기준)을 쓰세요.</li>
           <li>최소주문금액을 15,000원 이상으로 두면 건당 배달비 부담이 줄어듭니다.</li>
-          <li>세트나 사이드로 객단가를 올리는 편이 가격을 올리는 것보다 저항이 적습니다.</li>
+          <li>세트나 사이드로 객단가(평균 주문 금액)를 올리는 편이 가격을 올리는 것보다 저항이 적습니다.</li>
           <li>포장 주문은 배달비가 없어 마진이 높습니다. 포장 할인으로 유도하면 같은 매출에 남는 돈이 늘어납니다.</li>
         </ul>
 
@@ -876,7 +888,7 @@
         <div class="formula">
           월 BEP 매출 = 월 고정비 ÷ (1 − 변동비율)<br>
           하루 BEP 매출 = 월 BEP 매출 ÷ 월 영업일수<br>
-          하루 필요 주문 수 = 하루 BEP 매출 ÷ 객단가
+          하루 필요 주문 수 = 하루 BEP 매출 ÷ 객단가(평균 주문 금액)
         </div>
 
         <h3>고정비와 변동비 구분</h3>
@@ -893,7 +905,7 @@
         </div>
         <p>아르바이트생을 매출에 맞춰 늘리고 줄인다면, 늘어난 인건비만 변동비로 옮겨 계산하세요. 고정비에 그대로 넣으면 BEP가 실제보다 높게 나옵니다.</p>
 
-        <h3>예시: 고정비 520만 원, 변동비율 45%, 객단가 12,000원</h3>
+        <h3>예시: 고정비 520만 원, 변동비율 45%, 객단가(평균 주문 금액) 12,000원</h3>
         <div class="table-wrap">
           <table>
             <thead>

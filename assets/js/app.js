@@ -299,7 +299,7 @@
 
     setText('#m-margin', rate(margin));
     setText('#m-costrate', rate(costRate));
-    setText('#m-sub', '판매가에서 부가세·수수료·원가 ' + fmt(vat + fee + C) + '원을 뺄 금액');
+    setText('#m-sub', '판매가에서 부가세·수수료·원가 ' + fmt(vat + fee + C) + '원을 뺀 금액');
 
     /* 안내 문구는 손해일 때만 한 줄로 보여 준다 */
     var msg = '';
@@ -368,7 +368,7 @@
 
     setRow('#d-row-price', P);
     var commK = $('#d-row-comm-k');
-    if (commK) commK.textContent = '중개수수료 (' + rate(feePct) + ')';
+    if (commK) commK.textContent = '배달앱 수수료 (' + rate(feePct) + ')';
     setRow('#d-row-comm', -comm);
     var payK = $('#d-row-pay-k');
     if (payK) payK.textContent = '결제 수수료 (' + rate(payPct) + ')';
@@ -468,7 +468,7 @@
     if (v >= 100) {
       msg = '변동비율이 100% 이상이면 <strong>팔수록 손해</strong>입니다.';
     } else if (fixed > 0 && (days <= 0 || ticket <= 0)) {
-      msg = '영업일수와 객단가를 입력해 주세요.';
+      msg = '영업일수와 평균 주문 금액을 입력해 주세요.';
     }
     var insight = $('#b-insight');
     if (insight) insight.innerHTML = msg;
