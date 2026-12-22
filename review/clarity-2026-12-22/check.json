@@ -1,0 +1,54 @@
+{
+  "base": "https://sgersg-cmd.github.io/margin-note",
+  "checked_at": "2026-12-22T12:48:20+09:00",
+  "statuses": {
+    "/": 200,
+    "/about.html": 200,
+    "/privacy.html": 200,
+    "/contact.html": 200,
+    "/guides/index.html": 200,
+    "/guides/delivery-settlement-2026.html": 200,
+    "/guides/delivery-vat-margin-trap-2026.html": 200,
+    "/guides/food-cost-ratio-2026.html": 200,
+    "/guides/opening-discount-2026.html": 200,
+    "/guides/store-bep-2026.html": 200,
+    "/guides/vat-card-set-aside-2026.html": 200,
+    "/guides/weekly-holiday-pay-2026.html": 200,
+    "/sitemap.xml": 200,
+    "/robots.txt": 200,
+    "/favicon.svg": 200,
+    "/assets/css/style.css": 200,
+    "/assets/js/app.js": 200,
+    "/assets/og-image.png": 200
+  },
+  "all_200": true,
+  "hashes": {
+    "/index.html": {
+      "live": "a490d8083a69",
+      "local": "a490d8083a69",
+      "match": true
+    },
+    "/assets/js/app.js": {
+      "live": "769d192f16df",
+      "local": "769d192f16df",
+      "match": true
+    },
+    "/assets/css/style.css": {
+      "live": "4ce995a22a1c",
+      "local": "4ce995a22a1c",
+      "match": true
+    }
+  },
+  "missing_copy": [],
+  "overflows": {
+    "d-margin": 0,
+    "d-delivery": 0,
+    "d-bep": 0,
+    "m-margin": 0,
+    "m-delivery": 0,
+    "m-bep": 0
+  },
+  "console_errors": [],
+  "page_errors": [],
+  "failed_requests": []
+}
