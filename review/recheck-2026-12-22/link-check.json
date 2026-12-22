@@ -1,0 +1,251 @@
+{
+ "pages": {
+  "index.html": {
+   "inline_handlers": [
+    [
+     "form",
+     "onsubmit",
+     "return false"
+    ],
+    [
+     "form",
+     "onsubmit",
+     "return false"
+    ],
+    [
+     "form",
+     "onsubmit",
+     "return false"
+    ]
+   ],
+   "forms": [
+    {
+     "class": "form",
+     "autocomplete": "off",
+     "onsubmit": "return false"
+    },
+    {
+     "class": "form",
+     "autocomplete": "off",
+     "onsubmit": "return false"
+    },
+    {
+     "class": "form",
+     "autocomplete": "off",
+     "onsubmit": "return false"
+    }
+   ],
+   "status": 200,
+   "ids_count": 77,
+   "links": 39
+  },
+  "guides/index.html": {
+   "status": 200,
+   "ids_count": 1,
+   "links": 21
+  },
+  "about.html": {
+   "status": 200,
+   "ids_count": 1,
+   "links": 14
+  },
+  "privacy.html": {
+   "status": 200,
+   "ids_count": 1,
+   "links": 16
+  },
+  "contact.html": {
+   "status": 200,
+   "ids_count": 1,
+   "links": 14
+  },
+  "guides/delivery-settlement-2026.html": {
+   "status": 200,
+   "ids_count": 1,
+   "links": 22
+  },
+  "guides/food-cost-ratio-2026.html": {
+   "status": 200,
+   "ids_count": 1,
+   "links": 20
+  },
+  "guides/store-bep-2026.html": {
+   "status": 200,
+   "ids_count": 1,
+   "links": 20
+  },
+  "guides/vat-card-set-aside-2026.html": {
+   "status": 200,
+   "ids_count": 1,
+   "links": 20
+  },
+  "guides/weekly-holiday-pay-2026.html": {
+   "status": 200,
+   "ids_count": 1,
+   "links": 20
+  },
+  "guides/opening-discount-2026.html": {
+   "status": 200,
+   "ids_count": 1,
+   "links": 20
+  },
+  "guides/delivery-vat-margin-trap-2026.html": {
+   "status": 200,
+   "ids_count": 1,
+   "links": 22
+  }
+ },
+ "links": {
+  "https://sgersg-cmd.github.io/margin-note/index.html": {
+   "status": 200,
+   "internal": true,
+   "refs": 42
+  },
+  "https://sgersg-cmd.github.io/margin-note/guides/index.html": {
+   "status": 200,
+   "internal": true,
+   "refs": 42
+  },
+  "https://sgersg-cmd.github.io/margin-note/about.html": {
+   "status": 200,
+   "internal": true,
+   "refs": 24
+  },
+  "https://sgersg-cmd.github.io/margin-note/contact.html": {
+   "status": 200,
+   "internal": true,
+   "refs": 25
+  },
+  "https://sgersg-cmd.github.io/margin-note/guides/food-cost-ratio-2026.html": {
+   "status": 200,
+   "internal": true,
+   "refs": 7
+  },
+  "https://sgersg-cmd.github.io/margin-note/guides/vat-card-set-aside-2026.html": {
+   "status": 200,
+   "internal": true,
+   "refs": 6
+  },
+  "https://sgersg-cmd.github.io/margin-note/guides/delivery-settlement-2026.html": {
+   "status": 200,
+   "internal": true,
+   "refs": 8
+  },
+  "https://sgersg-cmd.github.io/margin-note/guides/delivery-vat-margin-trap-2026.html": {
+   "status": 200,
+   "internal": true,
+   "refs": 2
+  },
+  "https://sgersg-cmd.github.io/margin-note/guides/store-bep-2026.html": {
+   "status": 200,
+   "internal": true,
+   "refs": 9
+  },
+  "https://sgersg-cmd.github.io/margin-note/guides/weekly-holiday-pay-2026.html": {
+   "status": 200,
+   "internal": true,
+   "refs": 5
+  },
+  "https://sgersg-cmd.github.io/margin-note/guides/opening-discount-2026.html": {
+   "status": 200,
+   "internal": true,
+   "refs": 7
+  },
+  "https://sgersg-cmd.github.io/margin-note/privacy.html": {
+   "status": 200,
+   "internal": true,
+   "refs": 12
+  },
+  "https://sgersg-cmd.github.io/margin-note/": {
+   "status": "external-src"
+  },
+  "https://sgersg-cmd.github.io/margin-note/favicon.svg": {
+   "status": 200,
+   "internal": true
+  },
+  "https://sgersg-cmd.github.io/margin-note/assets/fonts/Pretendard-Regular.woff2": {
+   "status": 200,
+   "internal": true,
+   "refs": 9
+  },
+  "https://sgersg-cmd.github.io/margin-note/assets/fonts/Pretendard-SemiBold.woff2": {
+   "status": 200,
+   "internal": true,
+   "refs": 9
+  },
+  "https://sgersg-cmd.github.io/margin-note/assets/css/style.css": {
+   "status": 200,
+   "internal": true,
+   "refs": 12
+  },
+  "https://sgersg-cmd.github.io/margin-note/assets/js/app.js": {
+   "status": 200,
+   "internal": true,
+   "refs": 1
+  },
+  "https://sgersg-cmd.github.io/margin-note/index.html#guides": {
+   "status": 200,
+   "internal": true,
+   "refs": 22
+  },
+  "https://sgersg-cmd.github.io/margin-note/index.html#margin": {
+   "status": 200,
+   "internal": true,
+   "refs": 4
+  },
+  "https://sgersg-cmd.github.io/margin-note/guides/": {
+   "status": "external-src"
+  },
+  "https://sgersg-cmd.github.io/margin-note/assets/fonts/Pretendard-Bold.woff2": {
+   "status": 200,
+   "internal": true,
+   "refs": 8
+  },
+  "https://www.google.com/settings/ads": {
+   "status": "external",
+   "external": true,
+   "target": "_blank",
+   "rel": "noopener nofollow",
+   "refs": 1
+  },
+  "https://www.aboutads.info": {
+   "status": "external",
+   "external": true,
+   "target": "_blank",
+   "rel": "noopener nofollow",
+   "refs": 1
+  },
+  "mailto:sgersg@naver.com": {
+   "status": "mailto",
+   "refs": 2
+  },
+  "https://sgersg-cmd.github.io/margin-note/index.html#delivery": {
+   "status": 200,
+   "internal": true,
+   "refs": 2
+  },
+  "https://sgersg-cmd.github.io/margin-note/index.html#bep": {
+   "status": 200,
+   "internal": true,
+   "refs": 2
+  },
+  "https://sgersg-cmd.github.io/margin-note/robots.txt": {
+   "status": 200,
+   "internal": true
+  },
+  "https://sgersg-cmd.github.io/margin-note/sitemap.xml": {
+   "status": 200,
+   "internal": true
+  },
+  "https://sgersg-cmd.github.io/margin-note/google26ade2fe1e75a23c.html": {
+   "status": 200,
+   "internal": true
+  },
+  "https://sgersg-cmd.github.io/margin-note/assets/og-image.png": {
+   "status": 200,
+   "internal": true
+  }
+ },
+ "problems": [],
+ "bad_links": {}
+}

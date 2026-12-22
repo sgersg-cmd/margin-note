@@ -1,0 +1,151 @@
+{
+ "base": "https://sgersg-cmd.github.io/margin-note",
+ "checked_at": "2026-12-22T20:06:16+09:00",
+ "fix_commit": "ffdfa30 마진노트: 보안·버그·글자배열·오타 리체크 — 모바일 제목 줄바꿈·푸터 날짜 쪼개짐·오타 1건 수정",
+ "statuses": {
+  "/": 200,
+  "/about.html": 200,
+  "/privacy.html": 200,
+  "/contact.html": 200,
+  "/guides/index.html": 200,
+  "/guides/delivery-settlement-2026.html": 200,
+  "/guides/delivery-vat-margin-trap-2026.html": 200,
+  "/guides/food-cost-ratio-2026.html": 200,
+  "/guides/opening-discount-2026.html": 200,
+  "/guides/store-bep-2026.html": 200,
+  "/guides/vat-card-set-aside-2026.html": 200,
+  "/guides/weekly-holiday-pay-2026.html": 200,
+  "/sitemap.xml": 200,
+  "/robots.txt": 200,
+  "/favicon.svg": 200,
+  "/assets/css/style.css": 200,
+  "/assets/js/app.js": 200,
+  "/assets/og-image.png": 200
+ },
+ "all_200": true,
+ "hashes": {
+  "/index.html": {
+   "live": "4c3f2d93c3cb",
+   "local": "4c3f2d93c3cb",
+   "match": true
+  },
+  "/about.html": {
+   "live": "d86a9a468a73",
+   "local": "d86a9a468a73",
+   "match": true
+  },
+  "/privacy.html": {
+   "live": "ef81a9a8c17d",
+   "local": "ef81a9a8c17d",
+   "match": true
+  },
+  "/contact.html": {
+   "live": "bc5589b1b091",
+   "local": "bc5589b1b091",
+   "match": true
+  },
+  "/guides/index.html": {
+   "live": "07ade83efad2",
+   "local": "07ade83efad2",
+   "match": true
+  },
+  "/guides/delivery-settlement-2026.html": {
+   "live": "02c73b753079",
+   "local": "02c73b753079",
+   "match": true
+  },
+  "/guides/delivery-vat-margin-trap-2026.html": {
+   "live": "925d2a606c7f",
+   "local": "925d2a606c7f",
+   "match": true
+  },
+  "/guides/food-cost-ratio-2026.html": {
+   "live": "674c1949e637",
+   "local": "674c1949e637",
+   "match": true
+  },
+  "/guides/opening-discount-2026.html": {
+   "live": "1e56559848f5",
+   "local": "1e56559848f5",
+   "match": true
+  },
+  "/guides/store-bep-2026.html": {
+   "live": "0c3734edf465",
+   "local": "0c3734edf465",
+   "match": true
+  },
+  "/guides/vat-card-set-aside-2026.html": {
+   "live": "0374f202b546",
+   "local": "0374f202b546",
+   "match": true
+  },
+  "/guides/weekly-holiday-pay-2026.html": {
+   "live": "46af0239bb31",
+   "local": "46af0239bb31",
+   "match": true
+  },
+  "/assets/css/style.css": {
+   "live": "d504193865b9",
+   "local": "d504193865b9",
+   "match": true
+  },
+  "/assets/js/app.js": {
+   "live": "769d192f16df",
+   "local": "769d192f16df",
+   "match": true
+  }
+ },
+ "all_hashes_match": true,
+ "live_browser_check": {
+  "pages": 12,
+  "viewports": [
+   "1280",
+   "390",
+   "320"
+  ],
+  "tab_clicks": 9,
+  "console_errors": 0,
+  "page_errors": 0,
+  "failed_requests": 0,
+  "http_4xx_5xx": 0,
+  "scroll_overflow_pages": 0,
+  "clipped_or_ellipsis": 0
+ },
+ "verify_scripts_after_fix": {
+  "verify-live.py": "165/165",
+  "verify-guides.py": "609/609",
+  "verify-seo.py": "124/124"
+ },
+ "wrap_checks_390": {
+  "store-bep H1": [
+   "월세·인건비 반영한",
+   "우리 매장 손익분기점(BEP) 매출",
+   "잡는 법"
+  ],
+  "weekly-holiday H1": [
+   "주휴수당 포함 알바 시급",
+   "실제 인건비 계산법 (2026년",
+   "최저임금 기준)"
+  ],
+  "vat-card H2 #4": [
+   "4. 카드 수수료: 통장에",
+   "들어오기 전에 이미 빠진 돈"
+  ],
+  "index footer": [
+   "© 2026 마진노트 · sgersg-cmd.github.io/margin-note · 최근 고친 날",
+   "2026. 12. 22."
+  ],
+  "guides card": [
+   "월세·인건비 반영한 우리 매장",
+   "손익분기점(BEP) 매출 잡는 법"
+  ]
+ },
+ "security": {
+  "external_links": 2,
+  "external_rel": "noopener nofollow",
+  "javascript_href": 0,
+  "inline_scripts_risky": 0,
+  "secrets": 0,
+  "mixed_content": 0
+ }
+}
