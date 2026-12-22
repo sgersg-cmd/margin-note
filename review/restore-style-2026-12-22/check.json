@@ -1,0 +1,12 @@
+{
+  "base": "https://sgersg-cmd.github.io/margin-note",
+  "statuses": {
+    "/": 200,
+    "/guides/index.html": 200,
+    "/guides/food-cost-ratio-2026.html": 200,
+    "/about.html": 200
+  },
+  "console_errors": [],
+  "page_errors": [],
+  "failed_requests": []
+}
