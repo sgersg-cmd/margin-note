@@ -516,12 +516,56 @@
     });
   });
 
-  var initial = (window.location.hash || '').replace('#', '');
-  if (initial === 'delivery' || initial === 'bep' || initial === 'margin') {
-    selectTab(initial, false);
-  } else {
-    selectTab('margin', true);
+  var TABS = ['margin', 'delivery', 'bep'];
+  function tabFromHash() {
+    var hash = (window.location.hash || '').replace('#', '');
+    return TABS.indexOf(hash) !== -1 ? hash : null;
   }
+
+  var initial = tabFromHash();
+  if (initial) {
+    selectTab(initial, false);
+  } else if (!window.location.hash || window.location.hash === '#') {
+    selectTab('margin', true);
+  } else {
+    // #basis·#guide-margin 같은 탭이 아닌 앵커로 들어온 경우 해시를 덮어쓰지 않는다
+    selectTab('margin', false);
+  }
+
+  /* ---------- 계산 기준 접기: 앵커로 이동하면 펼쳐서 보여 준다 ---------- */
+  var basisDetails = document.querySelector('.basis-details');
+  function openBasisIfAnchor(hash) {
+    if (!basisDetails || !hash) return null;
+    if (hash !== '#basis' && hash !== '#guides' && hash.indexOf('#guide-') !== 0) return null;
+    basisDetails.open = true;
+    return document.querySelector(hash);
+  }
+
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (!a || a.hasAttribute('data-goto-tab')) return;
+    var href = a.getAttribute('href');
+    var target = openBasisIfAnchor(href);
+    if (target) {
+      e.preventDefault();
+      if (window.history && window.history.replaceState) window.history.replaceState(null, '', href);
+      target.scrollIntoView();
+    }
+  });
+
+  var firstBasisTarget = basisDetails ? openBasisIfAnchor(window.location.hash) : null;
+  if (firstBasisTarget) {
+    setTimeout(function () { firstBasisTarget.scrollIntoView(); }, 0);
+  }
+
+  window.addEventListener('hashchange', function () {
+    var name = tabFromHash();
+    if (name) selectTab(name, false);
+    if (basisDetails) {
+      var basisTarget = openBasisIfAnchor(window.location.hash);
+      if (basisTarget) basisTarget.scrollIntoView();
+    }
+  });
 
   recalc();
 })();

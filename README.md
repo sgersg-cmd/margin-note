@@ -7,12 +7,12 @@
 - **손익분기(BEP)**: 월 고정비로 월·일 최소 매출과 하루 필요 주문 수
 - **정보 글 6편**: 배달앱 실정산 구조, 식재료 원가율, 손익분기(BEP), 부가세·카드수수료 통장 쪼개기, 주휴수당 포함 알바 인건비, 오픈 초기 할인·쿠폰
 
-디자인은 딥그린 원장 · 영수증 콘셉트(용지 `#FAF8F4` · 잉크 `#1C1917` · 딥그린 `#1B4332`/`#2D6A4F` · 차감 테라코타 `#C85A32`)입니다. 입력은 라벨 위 / 1px 입력 상자 / 아래 빠른 입력 칩 순서로 쌓고, 결과는 오른쪽 영수증 카드로 보여 줍니다. 정보 글 페이지도 같은 용지·잉크·딥그린 팔레트를 씁니다.
+디자인은 월급연구소(`projects/salary-calc/`)와 같은 리포트 스타일입니다 — 네이비 상단 바 `#0F172A` · 슬레이트 바탕 `#F1F5F9` · 인디고 포인트 `#4338CA`. 흰 리포트 카드 안에 계산기 탭 3개가 들어가고, 왼쪽은 핵심 입력만 두고(빠른 입력 칩은 입력 상자 바로 아래) 오른쪽은 큰 결과 숫자·핵심 지표·상세 표·인사이트·추천 글로 정리합니다. 공식·예시·FAQ·가이드 3편은 카드 아래 '계산 기준 자세히 보기' 아코디언에 접어 두고, 정보 글은 배너 한 줄로 연결합니다. 서브페이지(정보 글·소개·문의·개인정보)도 같은 팔레트를 씁니다.
 
 ## 파일 구성
 
 ```
-index.html                    계산기 3종 + 가이드 3편 + 계산기 결과 아래 관련 정보 글 추천 박스
+index.html                    계산기 3종(탭) + 접힌 계산 기준(가이드 3편) + 정보 글 배너 + 탭별 추천 글
 about.html                    소개 (계산 기준, 운영 원칙)
 privacy.html                  개인정보처리방침 (AdSense 대비 광고·쿠키 조항 포함)
 contact.html                  문의
@@ -32,7 +32,7 @@ robots.txt
 sitemap.xml                    계산기·정보 글 7개 페이지 포함
 work/                          검증 스크립트·스크린샷·정보 글 원본 조각 (배포에는 올리지 않아도 됩니다)
   verify-live.py               계산기 3종·브랜드·팔레트·반응형 검증
-  verify-guides.py             정보 글 목록·6편·관련 글 추천 박스·헤더 상단 여백·가로 넘침 검증
+  verify-guides.py             정보 글 목록·6편·정보 글 배너·탭별 추천 글·헤더 상단 여백·가로 넘침 검증
   verify-seo.py                기술 SEO 검증 (FAQPage·BreadcrumbList·소셜 메타·서브 JSON-LD·제목·sitemap)
   build_guides.py              work/guide-src/*.body.html → guides/*.html 생성
   guide-src/                   정보 글 본문 조각 (수정 후 build_guides.py 실행)
@@ -65,7 +65,7 @@ Playwright(Chromium)로 계산기 결과를 파이썬이 독립 계산한 값과
 - 메인 `.hero`와 모든 서브페이지 `.wrap.page`의 헤더 아래 여백 동일(`--top-gap` 28px / 모바일 22px)
 - 데스크톱·모바일 390·320px 가로 넘침 0, 화면 밖 요소 0, 메뉴 항목 겹침 없음
 - 정보 글 6편: 제목·메타·canonical·JSON-LD Article, h2 5개 이상, 표·계산식·체크리스트(5개 이상)·FAQ(4개 이상)·CTA·가정 박스, 서로 다른 매장 예시, 본문 중복 문장 없음
-- 메인 계산기 결과 아래 관련 정보 글 추천 박스(카드 6개)와 링크 200
+- 메인 정보 글 배너(1개)·탭별 함께 보면 좋은 글(7개)·접힌 계산 기준 아코디언·링크 200
 - 콘솔 오류·JS 오류·실패한 요청 0건
 
 결과는 `work/verify-live-report.json`, `work/verify-guides-report.json`에 저장됩니다. 정보 글 본문을 고칠 때는 `work/guide-src/{슬러그}.body.html`을 수정한 뒤 `python3 work/build_guides.py`로 다시 만드세요.
@@ -85,7 +85,7 @@ Playwright(Chromium)로 계산기 결과를 파이썬이 독립 계산한 값과
 | 파일 | 바꿀 값 |
 | --- | --- |
 | `index.html`, `about.html`, `privacy.html`, `contact.html`, `guides/*.html` | `<link rel="canonical">`, `og:url` |
-| `index.html` | JSON-LD의 `url`, 푸터 `footbar`의 도메인 표기 |
+| `index.html` | JSON-LD의 `url`, 푸터 하단(footer-note)의 도메인 표기 |
 | `robots.txt` | `Sitemap:` 주소 |
 | `sitemap.xml` | 각 `<loc>` |
 | 모든 페이지 | `og:image`, `twitter:image` 주소 |
@@ -94,7 +94,7 @@ Playwright(Chromium)로 계산기 결과를 파이썬이 독립 계산한 값과
 
 1. 도메인 연결 후 2~3주 운영하며 색인을 만듭니다. (계산기 3종 + 가이드 3편이 `index.html`에, 정보 글 6편이 `guides/` 아래에 있습니다)
 2. Search Console에 사이트와 `sitemap.xml`을 등록합니다.
-3. `index.html`과 `guides/*.html` `<head>`의 AdSense 주석을 풀고 `ca-pub-XXXXXXXXXXXXXXXX`을 본인 게시자 ID로 바꿉니다. 광고 단위는 영수증 카드와 가이드 사이, 정보 글 본문 중간이 계산·읽기를 방해하지 않습니다.
+3. `index.html`과 `guides/*.html` `<head>`의 AdSense 주석을 풀고 `ca-pub-XXXXXXXXXXXXXXXX`을 본인 게시자 ID로 바꿉니다. 광고 단위는 계산기 리포트 카드 아래·정보 글 본문 중간이 계산·읽기를 방해하지 않습니다.
 4. `privacy.html` 3항(쿠키·제3자 광고)은 광고 게재를 시작해도 그대로 두면 됩니다. 광고가 실제로 붙은 뒤 문구를 지우면 정책 위반이 됩니다.
 5. 문의 이메일은 `sgersg@naver.com`으로 바꿔 두었습니다(2026-12-18). AdSense 심사에서 확인하는 항목입니다.
 
