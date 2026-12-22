@@ -89,6 +89,21 @@ summary:focus-visible {
   outline-offset: 3px;
 }
 
+/* 긴 제목·요약의 줄바꿈 균형 — 모바일에서 마지막 줄에 단어 하나만 남는 어색한 줄바꿈을 줄인다
+   (지원하지 않는 브라우저에서는 기본 줄바꿈 그대로) */
+.page h1 { text-wrap: pretty; }
+.hero h1,
+.prose h2,
+.prose h3,
+.guide h2,
+.guide h3,
+.faq summary,
+.article-card strong,
+.rg-t { text-wrap: balance; }
+
+/* 날짜처럼 쪼개지면 어색한 짧은 구간을 한 줄로 묶는다 */
+.nowrap { white-space: nowrap; }
+
 .skip {
   position: absolute;
   left: -9999px;
