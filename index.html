@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>마진노트 — 마진율·배달앱 정산·손익분기 계산기</title>
 <meta name="description" content="카페·음식점 사장님용 계산기 3종. 판매가에서 부가세·카드 수수료·원가를 뺀 실수익, 배달앱 수수료와 배달비를 뺀 통장 실수령액, 월 고정비 기준 손익분기 매출을 영수증처럼 한 줄씩 보여 줍니다.">
-<meta name="theme-color" content="#0F172A">
+<meta name="theme-color" content="#FAF8F4">
 <link rel="canonical" href="https://sgersg-cmd.github.io/margin-note/">
 <!-- 도메인을 구입하면 위 canonical과 아래 og:url의 주소를 실제 도메인으로 바꿔 주세요. -->
 <meta property="og:type" content="website">
@@ -192,7 +192,7 @@
   <div class="wrap hdr-in">
     <a class="brand" href="index.html" aria-label="마진노트 홈">
       <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
-      <span class="word">마진노트</span>
+      <span class="word">마진노트<em>.</em></span>
       <span class="latin">Margin Note</span>
     </a>
     <nav class="nav" aria-label="주요 메뉴">
@@ -214,9 +214,8 @@
   <div class="wrap">
 
     <section class="hero">
-      <p class="eyebrow">사장님 장부 · 2026년 12월 기준</p>
-      <h1>한 그릇 팔면,<br><span class="hl">손에 남는 돈</span>은 얼마일까.</h1>
-      <p class="lede">메뉴판 가격은 매출일 뿐입니다. <b>부가세와 카드 수수료, 재료비</b>를 빼고 나면 1만 원짜리 한 그릇에 남는 돈은 <b>5,941원</b>. 아래에서 계산기를 고르고 숫자만 넣어 보세요.</p>
+      <h1>마진·배달 정산·손익분기 계산기</h1>
+      <p class="lede">숫자를 넣으면 건당 남는 돈과 본전 매출을 바로 계산합니다.</p>
     </section>
 
     <section class="calc" aria-label="계산기">
@@ -233,16 +232,10 @@
           <!-- ===== 01. 마진·원가 ===== -->
           <div class="tab-panel" id="panel-margin" role="tabpanel" aria-labelledby="tab-margin">
             <form class="form" autocomplete="off" onsubmit="return false">
-              <div class="sec">
-                <h2>내 메뉴 조건 넣기</h2>
-                <p>부가세 포함 금액</p>
-              </div>
-
               <div class="fields">
                 <div class="field">
                   <div class="field-label">
                     <label for="m-price">판매가</label>
-                    <span class="field-hint">메뉴판에 적힌 가격 그대로</span>
                   </div>
                   <div class="box">
                     <input id="m-price" type="text" inputmode="numeric" value="10,000" data-money aria-describedby="m-price-help">
@@ -259,44 +252,37 @@
                 <div class="field">
                   <div class="field-label">
                     <label for="m-cost">재료·매입 원가</label>
-                    <span class="field-hint">한 건에 들어간 재료비</span>
                   </div>
                   <div class="box">
                     <input id="m-cost" type="text" inputmode="numeric" value="3,000" data-money>
                     <span class="u">원</span>
                   </div>
-                  <p class="foot">포장재·소스·부자재까지 넣으면 실제 장부와 가까워집니다.</p>
                 </div>
 
                 <div class="field">
                   <div class="field-label">
                     <label id="m-tax-label">과세 유형</label>
-                    <span class="field-hint">부가세를 빼는 방식</span>
                   </div>
                   <div class="segmented" role="radiogroup" aria-labelledby="m-tax-label">
                     <label><input type="radio" name="m-tax" value="general" checked><span>일반과세</span></label>
                     <label><input type="radio" name="m-tax" value="simple"><span>간이과세</span></label>
                     <label><input type="radio" name="m-tax" value="exempt"><span>면세</span></label>
                   </div>
-                  <p class="foot">일반과세는 판매가의 1/11, 간이과세는 업종별 부가가치율 × 10%입니다.</p>
                 </div>
 
                 <div class="field" id="m-simple-field" hidden>
                   <div class="field-label">
                     <label for="m-simple-rate">간이과세 부가가치율</label>
-                    <span class="field-hint">업종별 15~40%</span>
                   </div>
                   <div class="box">
                     <input id="m-simple-rate" type="text" inputmode="decimal" value="15" data-percent>
                     <span class="u">%</span>
                   </div>
-                  <p class="foot">음식점·소매 <b>15%</b>, 제조·농림 20%, 숙박 25%, 그 밖의 서비스 30% 안팎입니다.</p>
                 </div>
 
                 <div class="field">
                   <div class="field-label">
                     <label for="m-fee">카드·결제 수수료율</label>
-                    <span class="field-hint">승인 금액 전체 기준</span>
                   </div>
                   <div class="box">
                     <input id="m-fee" type="text" inputmode="decimal" value="1.5" data-percent>
@@ -308,7 +294,6 @@
                     <button type="button" class="chip" data-for="m-fee" data-set="1.5">1.5%</button>
                     <button type="button" class="chip" data-for="m-fee" data-set="2.0">2.0%</button>
                   </div>
-                  <p class="foot">영세·중소 가맹점 신용카드 <b>0.40~1.45%</b>, 일반은 2%대입니다. 정산서의 실제 요율을 넣으세요.</p>
                 </div>
               </div>
 
@@ -320,8 +305,7 @@
 
             <aside class="res" aria-label="마진 계산 결과">
               <div class="res-top">
-                <span class="lb">실수익 (한 건에 남는 돈)</span>
-                <span class="cap">부가세·수수료·원가 뗀 뒤</span>
+                <span class="lb">건당 남는 돈</span>
               </div>
               <p class="result-main" data-result="margin" aria-live="polite"><span id="m-profit">5,941</span><span class="w">원</span></p>
               <p class="res-sub" id="m-sub">판매가에서 부가세·수수료·원가 4,059원을 뺄 금액</p>
@@ -340,9 +324,8 @@
                 <div class="tr sum"><span class="k">공제 합계</span><span class="r">부가·수수</span><span class="v" id="m-row-total">1,059원</span></div>
               </div>
 
-              <div class="insight" id="m-insight">판매가를 1,000원 올리면 건당 실수익이 <strong>+894원</strong> 늘어 6,835원이 됩니다. 하루 30건이면 한 달(26일) <strong>+697,320원</strong> 차이입니다.</div>
-              <p class="note">판매가와 원가는 부가세 포함 금액입니다. 임대료·인건비 같은 고정비는 빼지 않았으니 그 몫은 <a href="#bep" data-goto-tab="bep">손익분기 계산기</a>에서 확인하세요. <a href="#guide-margin">계산 근거 보기</a></p>
-              <p class="trust-line"><span class="tl-b">2026년 12월 요율 기준</span> · 참고용(계약 조건·정산 내역에 따라 차이 발생)</p>
+              <div class="insight" id="m-insight"></div>
+              <p class="note">임대료·인건비는 <a href="#bep" data-goto-tab="bep">손익분기 계산기</a>에서 확인하세요.</p>
               <nav class="rel-guides" aria-labelledby="rel-h-margin">
                 <p class="rg-h" id="rel-h-margin">이 계산과 함께 보면 좋은 글</p>
                 <ul class="rg-list">
@@ -371,16 +354,10 @@
           <!-- ===== 02. 배달앱 정산 ===== -->
           <div class="tab-panel" id="panel-delivery" role="tabpanel" aria-labelledby="tab-delivery" hidden>
             <form class="form" autocomplete="off" onsubmit="return false">
-              <div class="sec">
-                <h2>내 배달 조건 넣기</h2>
-                <p>부가세 포함 금액</p>
-              </div>
-
               <div class="fields">
                 <div class="field">
                   <div class="field-label">
                     <label for="d-price">메뉴 판매가</label>
-                    <span class="field-hint">앱에 등록한 가격</span>
                   </div>
                   <div class="box">
                     <input id="d-price" type="text" inputmode="numeric" value="15,000" data-money>
@@ -396,7 +373,6 @@
                 <div class="field">
                   <div class="field-label">
                     <label id="d-platform-label">배달앱</label>
-                    <span class="field-hint">요율을 자동으로 채웁니다</span>
                   </div>
                   <div class="segmented" role="radiogroup" aria-labelledby="d-platform-label">
                     <label><input type="radio" name="d-platform" value="baemin1" checked><span>배민배달</span></label>
@@ -410,7 +386,6 @@
                   <div class="field">
                     <div class="field-label">
                       <label for="d-fee-rate">중개수수료율</label>
-                      <span class="field-hint">상생요금제 참고값</span>
                     </div>
                     <div class="box">
                       <input id="d-fee-rate" type="text" inputmode="decimal" value="6.8" data-percent>
@@ -420,7 +395,6 @@
                   <div class="field">
                     <div class="field-label">
                       <label for="d-pay">결제 수수료율</label>
-                      <span class="field-hint">카드·간편결제</span>
                     </div>
                     <div class="box">
                       <input id="d-pay" type="text" inputmode="decimal" value="3.0" data-percent>
@@ -428,12 +402,10 @@
                     </div>
                   </div>
                 </div>
-                <p class="foot">배민배달·쿠팡이츠 중개수수료는 2.0~7.8%(신규 가게 7.8% 시작), 요기요는 4.7~9.7%입니다. 결제 수수료는 배민 카드 1.40~3.00%, 쿠팡이츠 3% 안팎이니 정산서의 실제 요율을 넣으세요.</p>
 
                 <div class="field">
                   <div class="field-label">
                     <label for="d-deliver">점주 부담 배달비</label>
-                    <span class="field-hint">고객 부담분 제외</span>
                   </div>
                   <div class="box">
                     <input id="d-deliver" type="text" inputmode="numeric" value="2,900" data-money>
@@ -450,20 +422,17 @@
                 <div class="field">
                   <div class="field-label">
                     <label id="d-fee-vat-label">수수료·배달비 부가세</label>
-                    <span class="field-hint">플랫폼 청구서 기준</span>
                   </div>
                   <div class="segmented" role="radiogroup" aria-labelledby="d-fee-vat-label">
                     <label><input type="radio" name="d-fee-vat" value="exclusive" checked><span>별도 10% 추가</span></label>
                     <label><input type="radio" name="d-fee-vat" value="included"><span>이미 포함</span></label>
                   </div>
-                  <p class="foot">배달앱 요율과 배달비는 보통 부가세 별도입니다. 정산서에 찍힌 차감액을 그대로 넣을 때는 ‘이미 포함’을 고르세요.</p>
                 </div>
 
                 <div class="f2">
                   <div class="field">
                     <div class="field-label">
                       <label for="d-cost">재료 원가</label>
-                      <span class="field-hint">비우면 0원</span>
                     </div>
                     <div class="box">
                       <input id="d-cost" type="text" inputmode="numeric" value="4,500" data-money>
@@ -473,7 +442,6 @@
                   <div class="field">
                     <div class="field-label">
                       <label id="d-tax-label">과세 유형</label>
-                      <span class="field-hint">부가세 방식</span>
                     </div>
                     <div class="segmented" role="radiogroup" aria-labelledby="d-tax-label">
                       <label><input type="radio" name="d-tax" value="general" checked><span>일반</span></label>
@@ -486,20 +454,17 @@
                 <div class="field" id="d-simple-field" hidden>
                   <div class="field-label">
                     <label for="d-simple-rate">간이과세 부가가치율</label>
-                    <span class="field-hint">업종별 15~40%</span>
                   </div>
                   <div class="box">
                     <input id="d-simple-rate" type="text" inputmode="decimal" value="15" data-percent>
                     <span class="u">%</span>
                   </div>
-                  <p class="foot">음식점·소매 <b>15%</b>, 제조·농림 20%, 숙박 25%, 그 밖의 서비스 30% 안팎입니다.</p>
                 </div>
               </div>
 
               <details class="subbox">
-                <summary>매장 판매와 같은 돈을 남기려면 <span>배달 메뉴 가격 역산</span></summary>
+                <summary>배달 메뉴 가격 역산</summary>
                 <div class="subbox-body">
-                  <p class="subbox-desc">매장에서 이 가격에 팔 때와 같은 수익이 나오도록 배달 메뉴 가격을 역산합니다. 원가는 양쪽이 같으므로 빼고 계산했습니다.</p>
                   <div class="subbox-grid">
                     <div class="field">
                       <div class="field-label"><label for="d-store-price">매장 판매가</label></div>
@@ -532,8 +497,7 @@
 
             <aside class="res" aria-label="배달앱 정산 결과">
               <div class="res-top">
-                <span class="lb">한 건에 남는 돈</span>
-                <span class="cap">통장 실수령에서 원가·부가세 뺀 뒤</span>
+                <span class="lb">건당 남는 돈</span>
               </div>
               <p class="result-main" data-result="delivery" aria-live="polite"><span id="d-profit">4,329</span><span class="w">원</span></p>
               <p class="res-sub">통장 실수령 <span id="d-bank">10,193원</span>에서 원가·부가세까지 뺀 금액</p>
@@ -555,9 +519,8 @@
                 <div class="tr"><span class="k">부가세</span><span class="r">1/11</span><span class="v minus" id="d-row-vat">−1,364원</span></div>
               </div>
 
-              <div class="insight" id="d-insight">한 건당 <strong>4,329원</strong>이 남습니다. 하루 10건이면 한 달(26일) 1,125,540원입니다. 통장에 찍히는 10,193원에서 원가와 부가세를 한 번 더 빼야 실제 이익입니다.</div>
-              <p class="note">광고비와 쿠폰·프로모션 점주 부담분은 빼지 않았습니다. 일반과세자는 세금계산서를 받으면 부가세 신고 때 수수료·배달비 부가세를 매입세액으로 돌려받습니다. <a href="#guide-delivery">계산 근거 보기</a></p>
-              <p class="trust-line"><span class="tl-b">2026년 12월 요율 기준</span> · 참고용(플랫폼 계약·정산서에 따라 차이 발생)</p>
+              <div class="insight" id="d-insight"></div>
+              <p class="note">광고비·쿠폰 점주 부담분은 제외했습니다.</p>
               <nav class="rel-guides" aria-labelledby="rel-h-delivery">
                 <p class="rg-h" id="rel-h-delivery">이 계산과 함께 보면 좋은 글</p>
                 <ul class="rg-list">
@@ -586,11 +549,6 @@
           <!-- ===== 03. 손익분기 ===== -->
           <div class="tab-panel" id="panel-bep" role="tabpanel" aria-labelledby="tab-bep" hidden>
             <form class="form" autocomplete="off" onsubmit="return false">
-              <div class="sec">
-                <h2>월 고정비 넣기</h2>
-                <p>매달 나가는 돈</p>
-              </div>
-
               <div class="fields">
                 <div class="cost-grid">
                   <div class="field">
@@ -623,21 +581,12 @@
                   </div>
                 </div>
                 <div class="sumline"><span>월 고정비 합계</span><strong id="b-fixed">5,200,000원</strong></div>
-                <p class="foot">기타에는 POS·구독료, 대출 이자, 보험료를 넣습니다. 인건비는 4대보험 포함으로 넣으세요.</p>
-              </div>
-
-              <div class="divider"></div>
-
-              <div class="sec">
-                <h2>매출 조건 넣기</h2>
-                <p>팔 때마다 드는 비용</p>
               </div>
 
               <div class="fields">
                 <div class="field">
                   <div class="field-label">
                     <label for="b-var">평균 변동비율</label>
-                    <span class="field-hint">재료 + 수수료 + 포장재</span>
                   </div>
                   <div class="box">
                     <input id="b-var" type="text" inputmode="decimal" value="45" data-percent>
@@ -649,14 +598,12 @@
                     <button type="button" class="chip" data-for="b-var" data-set="45">45%</button>
                     <button type="button" class="chip" data-for="b-var" data-set="50">50%</button>
                   </div>
-                  <p class="foot">매출이 생길 때만 나가는 비용의 비율입니다. 배달 비중이 높으면 45~50%로 잡으세요.</p>
                 </div>
 
                 <div class="f2">
                   <div class="field">
                     <div class="field-label">
                       <label for="b-ticket">평균 객단가</label>
-                      <span class="field-hint">1건 결제액</span>
                     </div>
                     <div class="box">
                       <input id="b-ticket" type="text" inputmode="numeric" value="12,000" data-money>
@@ -666,7 +613,6 @@
                   <div class="field">
                     <div class="field-label">
                       <label for="b-days">월 영업일수</label>
-                      <span class="field-hint">실제 문 연 날</span>
                     </div>
                     <div class="box">
                       <input id="b-days" type="text" inputmode="numeric" value="26" data-money>
@@ -691,10 +637,8 @@
             <aside class="res" aria-label="손익분기 계산 결과">
               <div class="res-top">
                 <span class="lb">월 손익분기 매출</span>
-                <span class="cap">한 달 · 본전이 되는 매출</span>
               </div>
               <p class="result-main" data-result="bep" aria-live="polite"><span id="b-month">9,454,545</span><span class="w">원</span></p>
-              <p class="res-sub">이 금액을 넘기면 그 뒤 매출의 일부가 이익으로 남습니다</p>
 
               <div class="kv">
                 <div><div class="k">공헌이익률</div><div class="v" id="b-margin">55.0%</div></div>
@@ -708,9 +652,8 @@
                 <div class="tr"><span class="k">하루 최소 주문</span><span class="r">객단가</span><span class="v" id="b-orders">31건</span></div>
               </div>
 
-              <div class="insight" id="b-insight">한 달 <strong>9,454,545원</strong>을 넘기면 그 뒤 매출의 55.0%가 남습니다. 하루 363,636원, 객단가 12,000원 기준 <strong>31건</strong>입니다.</div>
-              <p class="note">부가세 포함 매출 기준입니다. 일반과세자는 매출세액 9.1%에서 매입세액을 뺀 5~7%p를 변동비율에 더하거나 목표를 10% 크게 잡으세요. <a href="#guide-bep">계산 근거 보기</a></p>
-              <p class="trust-line"><span class="tl-b">2026년 12월 기준</span> · 참고용(임대차·인건비 조건에 따라 차이 발생)</p>
+              <div class="insight" id="b-insight"></div>
+              <p class="note">부가세 포함 매출 기준입니다.</p>
               <nav class="rel-guides" aria-labelledby="rel-h-bep">
                 <p class="rg-h" id="rel-h-bep">이 계산과 함께 보면 좋은 글</p>
                 <ul class="rg-list">
@@ -748,20 +691,12 @@
       </div>
     </section>
 
-    <div class="strip">
-      <p class="p"><b>계산 기준</b> 2026년 12월 요율·세율 · 국세청·카드사·배달앱 공시 반영</p>
-      <div class="links">
-        <a href="#basis">계산식 자세히</a>
-        <a href="about.html">입력값은 서버로 전송되지 않습니다</a>
-      </div>
-    </div>
-
     <!-- ===== 정보 글 배너 ===== -->
     <section class="more-guides" aria-label="정보 글">
       <a href="guides/index.html">
         <span class="mg-t">정보 글</span>
-        <span class="mg-d">배달앱 정산·식재료 원가율·손익분기·부가세 통장 쪼개기처럼 사장님 장부에 바로 쓰는 계산법을 정리했습니다</span>
-        <span class="mg-go">정보 글 보러 가기 →</span>
+        <span class="mg-d">배달앱 정산·원가율·손익분기 가이드</span>
+        <span class="mg-go">보기 →</span>
       </a>
     </section>
 
@@ -770,7 +705,6 @@
       <details class="basis-details" id="basis">
         <summary>
           <span class="bd-t">계산 기준 자세히 보기</span>
-          <span class="bd-s">마진율·배달앱 정산·손익분기 공식과 예시, 자주 묻는 질문</span>
           <span class="bd-ic" aria-hidden="true"></span>
         </summary>
         <div class="basis-body">

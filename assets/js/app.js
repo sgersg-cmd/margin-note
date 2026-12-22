@@ -301,10 +301,9 @@
     setText('#m-costrate', rate(costRate));
     setText('#m-sub', '판매가에서 부가세·수수료·원가 ' + fmt(vat + fee + C) + '원을 뺄 금액');
 
-    var msg;
-    if (P <= 0) {
-      msg = '판매가를 입력하면 바로 계산됩니다.';
-    } else if (profit < 0) {
+    /* 안내 문구는 손해일 때만 한 줄로 보여 준다 */
+    var msg = '';
+    if (P > 0 && profit < 0) {
       var denom = 1 - vatRate - feePct / 100;
       var breakEven = denom > 0 ? C / denom : 0;
       var breakEvenUp = breakEven > 0 ? Math.ceil(breakEven / 100) * 100 : 0;
@@ -312,16 +311,10 @@
       while (breakEvenUp > 0 && (breakEvenUp - vatAmount(breakEvenUp, tax, 'm') - roundPct(breakEvenUp, feePct) - C) < 0) {
         breakEvenUp += 100;
       }
-      msg = '지금 조건으로는 한 건에 <strong>' + fmt(profit) + '원 손해</strong>입니다. ' +
+      msg = '한 건에 <strong>' + fmt(profit) + '원 손해</strong>' +
         (breakEvenUp > 0
-          ? '본전을 넘기려면 판매가를 <strong>' + fmt(breakEvenUp) + '원</strong> 이상으로 받거나 원가를 줄여야 합니다.'
-          : '수수료율이 너무 높아 판매가를 올려도 본전이 되지 않습니다.');
-    } else {
-      var P2 = P + 1000;
-      var profit2 = P2 - vatAmount(P2, tax, 'm') - roundPct(P2, feePct) - C;
-      var delta = profit2 - profit;
-      msg = '판매가를 1,000원 올리면 건당 실수익이 <strong>+' + fmt(delta) + '원</strong> 늘어 ' +
-        fmt(profit2) + '원이 됩니다. 하루 30건이면 한 달(26일) <strong>+' + fmt(delta * 30 * 26) + '원</strong> 차이입니다.';
+          ? ' · 본전 판매가 <strong>' + fmt(breakEvenUp) + '원</strong>'
+          : ' · 수수료율이 너무 높아 본전이 되지 않습니다');
     }
     var insight = $('#m-insight');
     if (insight) insight.innerHTML = msg;
@@ -389,10 +382,9 @@
     setText('#d-margin', rate(margin));
     setText('#d-take', rate(take));
 
-    var msg;
-    if (P <= 0) {
-      msg = '메뉴 판매가를 입력하면 정산 금액이 계산됩니다.';
-    } else if (net < 0) {
+    /* 안내 문구는 손해일 때만 한 줄로 보여 준다 */
+    var msg = '';
+    if (P > 0 && net < 0) {
       var factor = feeVatOn ? 1.1 : 1;
       var denom = 1 - (feePct / 100 + payPct / 100) * factor - vatRate;
       var be = denom > 0 ? (C + deliver * factor) / denom : 0;
@@ -401,13 +393,10 @@
       while (beUp > 0 && (deliveryBeforeCost(beUp, feePct, payPct, deliver, tax, 'd', feeVatOn) - C) < 0) {
         beUp += 100;
       }
-      msg = '이 조건이면 한 건에 <strong>' + fmt(net) + '원 손해</strong>입니다. ' +
+      msg = '한 건에 <strong>' + fmt(net) + '원 손해</strong>' +
         (beUp > 0
-          ? '손해를 면하려면 배달 메뉴를 <strong>' + fmt(beUp) + '원</strong> 이상 받아야 합니다.'
-          : '수수료·배달비 비중이 너무 높아 계산이 되지 않습니다. 수수료율을 확인해 주세요.');
-    } else {
-      msg = '한 건당 <strong>' + fmt(net) + '원</strong>이 남습니다. 하루 10건이면 한 달(26일) ' +
-        fmt(net * 10 * 26) + '원입니다. 통장에 찍히는 ' + fmt(bank) + '원에서 원가와 부가세를 한 번 더 빼야 실제 이익입니다.';
+          ? ' · 최소 판매가 <strong>' + fmt(beUp) + '원</strong>'
+          : ' · 수수료율을 확인해 주세요');
     }
     var insight = $('#d-insight');
     if (insight) insight.innerHTML = msg;
@@ -474,16 +463,12 @@
     setText('#b-margin', v < 100 ? rate(100 - v) : '—');
     setRow('#b-row-fixed', fixed);
 
-    var msg;
-    if (fixed <= 0) {
-      msg = '월 고정비를 입력하면 하루 목표 매출이 계산됩니다.';
-    } else if (v >= 100) {
-      msg = '변동비율이 100% 이상이면 <strong>팔수록 손해</strong>라 고정비를 회수할 수 없습니다. 원가·수수료 구조를 먼저 점검해 주세요.';
-    } else if (days <= 0 || ticket <= 0) {
-      msg = '영업일수와 객단가를 입력하면 하루에 필요한 주문 건수까지 계산됩니다.';
-    } else {
-      msg = '한 달 <strong>' + fmt(month) + '원</strong>을 넘기면 그 뒤 매출의 ' + rate(100 - v) +
-        '가 남습니다. 하루 ' + fmt(Math.round(day)) + '원, 객단가 ' + fmt(ticket) + '원 기준 <strong>' + orders + '건</strong>입니다.';
+    /* 안내 문구는 입력이 잘못됐을 때만 한 줄로 보여 준다 */
+    var msg = '';
+    if (v >= 100) {
+      msg = '변동비율이 100% 이상이면 <strong>팔수록 손해</strong>입니다.';
+    } else if (fixed > 0 && (days <= 0 || ticket <= 0)) {
+      msg = '영업일수와 객단가를 입력해 주세요.';
     }
     var insight = $('#b-insight');
     if (insight) insight.innerHTML = msg;
