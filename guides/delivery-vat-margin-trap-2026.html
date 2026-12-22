@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>배달앱 수수료 부가세 10% 계산 실수가 만드는 역마진 — 마진노트</title>
+<meta name="description" content="배달앱 중개이용료·결제수수료·배달비에 붙는 부가세 10%를 ‘포함’으로 착각하면 메뉴 가격이 어긋납니다. 12,000원 주문으로 수수료 부가세 별도 계산, 매출 부가세 10/110, 매입세액 공제, 역마진과 가격 역산을 살펴봅니다.">
+<meta name="theme-color" content="#FAF8F4">
+<link rel="canonical" href="https://sgersg-cmd.github.io/margin-note/guides/delivery-vat-margin-trap-2026.html">
+<!-- 도메인을 구입하면 위 canonical과 아래 og:url의 주소를 실제 도메인으로 바꿔 주세요. -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="배달앱 수수료 부가세 10% 계산 실수가 만드는 역마진 — 마진노트">
+<meta property="og:description" content="수수료 7.8%는 8.58%, 배달비 3,400원은 3,740원. 부가세 10%를 빼먹은 가격표가 역마진으로 가는 과정.">
+<meta property="og:url" content="https://sgersg-cmd.github.io/margin-note/guides/delivery-vat-margin-trap-2026.html">
+<meta property="og:site_name" content="마진노트">
+<meta property="og:image" content="https://sgersg-cmd.github.io/margin-note/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="배달앱 수수료 부가세 10% 계산 실수가 만드는 역마진 — 마진노트">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="배달앱 수수료 부가세 10% 계산 실수가 만드는 역마진 — 마진노트">
+<meta name="twitter:description" content="수수료 7.8%는 8.58%, 배달비 3,400원은 3,740원. 부가세 10%를 빼먹은 가격표가 역마진으로 가는 과정.">
+<meta name="twitter:image" content="https://sgersg-cmd.github.io/margin-note/assets/og-image.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/Pretendard-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/Pretendard-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/Pretendard-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/style.css">
+
+<!-- Google AdSense: 심사 승인 뒤 아래 주석을 풀고 ca-pub-XXXXXXXXXXXXXXXX 를 본인 값으로 바꾸세요.
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+-->
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "배달앱 수수료 부가세 10% 계산 실수가 만드는 역마진",
+  "description": "수수료 7.8%는 8.58%, 배달비 3,400원은 3,740원. 부가세 10%를 빼먹은 가격표가 역마진으로 가는 과정.",
+  "datePublished": "2026-12-22",
+  "dateModified": "2026-12-22",
+  "inLanguage": "ko",
+  "author": { "@type": "Organization", "name": "마진노트" },
+  "publisher": { "@type": "Organization", "name": "마진노트" },
+  "mainEntityOfPage": "https://sgersg-cmd.github.io/margin-note/guides/delivery-vat-margin-trap-2026.html"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://sgersg-cmd.github.io/margin-note/guides/delivery-vat-margin-trap-2026.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "마진노트",
+          "item": "https://sgersg-cmd.github.io/margin-note/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "정보 글",
+          "item": "https://sgersg-cmd.github.io/margin-note/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "배달 부가세 역마진",
+          "item": "https://sgersg-cmd.github.io/margin-note/guides/delivery-vat-margin-trap-2026.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sgersg-cmd.github.io/margin-note/guides/delivery-vat-margin-trap-2026.html#faq",
+      "inLanguage": "ko",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "수수료 부가세는 돌려받는데 왜 비용으로 빼나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "일반과세자는 배달앱 세금계산서로 매입세액 공제를 받지만, 신고 시점에 매출세액과 상계하는 방식이라 정산 당일 통장에서는 먼저 빠져나갑니다. 가격을 정할 때는 당장 통장에서 나가는 금액을 기준으로 잡아야 현금이 부족해지지 않습니다. 간이과세자는 공급대가의 0.5%만 공제되어 대부분 부담으로 남습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "부가세 포함 판매가에도 배달앱 요율이 그대로 붙나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네. 중개이용료와 결제정산수수료는 손님이 낸 주문금액(부가세 포함 가격)에 붙습니다. 그래서 공급가액만 보면 실제 부담률이 더 높아집니다. 12,000원 주문의 공급가액은 10,909원인데 중개이용료 936원은 공급가액의 8.58%에 해당합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "배달비에도 부가세가 붙나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "배민배달·쿠팡이츠의 점주 부담 배달비는 부가세 별도로 공시되어 있습니다. 서울 1구간 3,400원이면 부가세 340원을 더해 3,740원이 빠집니다. 배달대행사를 직접 쓰는 가게배달은 대행사와의 계약 조건을 확인하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "간이과세자도 매출 부가세를 주문금액 ÷ 11로 빼나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 간이과세자는 공급대가에 업종별 부가가치율(음식점·소매업 15%)과 10%를 곱해 납부세액을 계산합니다. 12,000원 주문이면 매출 쪽 세액은 180원이고, 매입 세금계산서 공급대가의 0.5%를 공제합니다. 일반과세자의 ÷11 계산을 그대로 쓰면 오히려 남는 돈을 적게 보게 됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "계산기 결과와 정산서가 1~2% 다른 이유는?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "쿠팡이츠의 월말 구간 차액 환급, 수수료·배달비 부가세가 정산서에 포함돼 있는지, 사장님 부담 쿠폰과 배달팁 할인, 결제수단별 수수료율 차이, 별도로 빠지는 광고비 때문인 경우가 많습니다. 정산서에 찍힌 항목별 금액을 계산기에 하나씩 넣어 비교해 보세요."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <a class="brand" href="../index.html">
+      <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="word">마진노트<em>.</em></span>
+      <span class="latin">Margin Note</span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="../index.html"><span class="lg">계산기</span><span class="sm">계산기</span></a>
+      <a href="../index.html#guides"><span class="lg">계산식</span><span class="sm">계산식</span></a>
+      <a href="index.html" class="on"><span class="lg">정보 글</span><span class="sm">정보 글</span></a>
+      <a href="../about.html"><span class="lg">소개</span><span class="sm">소개</span></a>
+      <a href="../contact.html"><span class="lg">문의</span><span class="sm">문의</span></a>
+    </nav>
+    <span class="asof">2026.12 요율</span>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap page">
+    <nav class="crumb" aria-label="현재 위치">
+      <a href="../index.html">마진노트</a><span>›</span><a href="index.html">정보 글</a><span>›</span>배달 부가세 역마진
+    </nav>
+    <p class="eyebrow">배달앱 정산 · 부가세 10% 계산</p>
+    <h1>배달앱 수수료 부가세 10%<br>계산 실수가 만드는 역마진</h1>
+    <p class="lead">배달앱 정산서를 가격표에 옮길 때 가장 자주 나는 실수는 “부가세는 어차피 돌려받거나 이미 포함이겠지” 하고 10%를 건너뛰는 것입니다. 12,000원짜리 김치찌개 주문 한 건이 실제로 남기는 돈은 1,543원인데, 같은 주문을 2,013원 또는 3,104원으로 착각하기 쉽습니다. 소담분식의 배달 정산서를 한 줄씩 따라가며 어디서 계산이 어긋나는지 보겠습니다.</p>
+    <p class="byline">기준일 2026. 12. 22. · 2026년 12월 현행 요율·법령 기준 · 읽는 데 약 7분</p>
+
+    <div class="prose wide">
+<div class="tldr">
+        <p class="tldr-h">3줄 요약</p>
+        <ul>
+          <li><strong>부가세 별도 10%</strong> 배달앱 7.8%·3.0%·배달비 3,400원은 부가세 빼기 전 값이라 실제로는 8.58%·3.3%·3,740원이 빠집니다.</li>
+          <li><strong>12,000원 한 건의 진짜 수익 1,543원</strong>. 부가세를 빼먹고 2,013원이나 3,104원으로 착각하기 쉽습니다.</li>
+          <li><strong>10,500원으로 내리고 10% 쿠폰까지</strong> 9,450원 주문은 매출 부가세까지 빼면 한 건당 −472원, 팔수록 손해입니다.</li>
+        </ul>
+      </div>
+      <h2>한눈에 보는 배달앱 수수료 부가세 구조</h2>
+      <p>배달앱 요율표에는 “부가세 별도”라는 작은 글씨가 붙습니다. 즉, 표에 적힌 요율에 10%를 더해 내라는 뜻입니다.</p>
+      <p>중개이용료(주문을 연결해 준 대가) 7.8%는 실제로 8.58%가 되고, 점주가 부담하는 배달비 3,400원은 3,740원이 됩니다.</p>
+      <p>결제정산수수료(카드 대금을 정산받을 때 떼는 수수료) 3.0%도 3.3%로 불어납니다.</p>
+      <p>여기에 손님이 낸 가격에 이미 들어 있는 매출 부가세(일반과세자는 판매가 ÷ 11)까지 빼야 사장님 손에 남는 돈이 나옵니다.</p>
+      <div class="formula">
+        통장 입금액 = 주문금액 − 중개이용료 − 결제정산수수료 − 점주 부담 배달비 − 수수료·배달비 부가세(합계 × 10%)<br>
+        매출 부가세(일반과세) = 주문금액 × 10 ÷ 110 (주문금액 ÷ 11)<br>
+        최종 남는 돈 = 통장 입금액 − 재료 원가 − 매출 부가세<br>
+        <span class="muted">부가세 별도 표시는 합계에 10%를 더해 빼는 뜻이고, 10/110은 부가세 포함 가격에서 부가세 몫만 떼는 계산입니다. 둘은 서로 다른 세금입니다.</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption>2026년 12월 기준 배민·쿠팡이츠 상생요금제 1구간(신규 가게)과 신규 사업자 카드 결제정산수수료, 서울 배달비를 예로 든 금액입니다. 모든 요율과 배달비는 부가세 별도입니다.</caption>
+          <thead>
+            <tr><th scope="col">정산 항목</th><th scope="col" class="num">표시 금액</th><th scope="col" class="num">부가세 반영 후</th><th scope="col">계산</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>중개이용료</td><td class="num">7.8%</td><td class="num">8.58%</td><td>7.8% × 1.1</td></tr>
+            <tr><td>결제정산수수료</td><td class="num">3.0%</td><td class="num">3.3%</td><td>3.0% × 1.1</td></tr>
+            <tr><td>점주 부담 배달비 (서울 1구간)</td><td class="num">3,400원</td><td class="num">3,740원</td><td>3,400 × 1.1</td></tr>
+            <tr class="strong"><td>매출 부가세 (일반과세)</td><td class="num">9.09%</td><td class="num">9.09%</td><td>10 ÷ 110</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>정산서에는 중개이용료, 결제정산수수료, 배달비가 먼저 적히고, 그 아래 별도 줄에 부가세가 적힙니다.</p>
+      <p>배달의민족 결제정산수수료는 2026년 12월 3일 공시 기준, 연매출 3억 원 이하 영세 가게 카드 결제가 1.40%입니다. 30억 원 초과와 신규 사업자는 3.00%, 선불 결제도 3.00%입니다.</p>
+      <p>쿠팡이츠는 주문금액의 3%를 떼고 영세·중소 가맹점 차액을 나중에 돌려줍니다. 어느 쪽이든 표시된 요율에는 부가세가 빠져 있습니다.</p>
+
+      <h2>1. 12,000원 주문 한 건의 진짜 정산서</h2>
+      <p>서울에서 배달을 시작한 동네 분식집 <strong>소담분식</strong>을 예시로 잡겠습니다. 대표 메뉴는 김치찌개와 공기밥을 묶은 12,000원 배달 전용 정식이고, 재료 원가는 4,200원(35%)입니다.</p>
+      <p>신규 가게라 배민배달 1구간 7.8%, 카드 결제 신규 사업자 수수료 3.0%, 서울 배달비 3,400원이 적용되고, 소담분식은 일반과세자입니다.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>소담분식의 12,000원 배달 주문 한 건입니다. 금액과 부가세는 원 단위로 반올림했습니다.</caption>
+          <thead>
+            <tr><th scope="col">정산 항목</th><th scope="col" class="num">금액</th><th scope="col">계산</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>주문금액</td><td class="num">12,000원</td><td>배달 전용 판매가 (부가세 포함)</td></tr>
+            <tr><td>중개이용료 7.8%</td><td class="num minus">−936원</td><td>12,000 × 7.8%</td></tr>
+            <tr><td>결제정산수수료 3.0%</td><td class="num minus">−360원</td><td>12,000 × 3.0%</td></tr>
+            <tr><td>점주 부담 배달비</td><td class="num minus">−3,400원</td><td>서울 · 1구간</td></tr>
+            <tr><td>소계</td><td class="num">4,696원</td><td>936 + 360 + 3,400</td></tr>
+            <tr><td>수수료·배달비 부가세 10%</td><td class="num minus">−470원</td><td>4,696 × 10%</td></tr>
+            <tr class="strong"><td>통장 입금액</td><td class="num">6,834원</td><td>12,000 − 5,166</td></tr>
+            <tr><td>재료 원가 35%</td><td class="num minus">−4,200원</td><td>12,000 × 35%</td></tr>
+            <tr><td>매출 부가세</td><td class="num minus">−1,091원</td><td>12,000 ÷ 11</td></tr>
+            <tr class="strong"><td>최종 남는 돈</td><td class="num">1,543원</td><td>주문금액의 12.9%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>12,000원짜리 한 그릇을 팔아 사장님 몫으로 남는 돈은 <strong>1,543원</strong>입니다.</p>
+      <p>주문금액의 43.1%(5,166원)가 배달앱에서 먼저 빠지고, 재료비와 매출 부가세를 빼면 12.9%만 남습니다.</p>
+      <p>마진노트 배달앱 정산 계산기에 주문금액 12,000원, 중개수수료율 7.8%, 결제 수수료율 3.0%, 점주 부담 배달비 3,400원, 재료 원가 4,200원을 넣어 봅시다.</p>
+      <p>과세유형은 일반과세, 수수료·배달비 부가세는 ‘별도 10% 추가’로 두면 통장 입금액 6,834원, 최종 순이익 1,543원이 그대로 나옵니다.</p>
+
+      <h2>2. 부가세를 빼먹으면 생기는 네 가지 착각</h2>
+      <p>같은 12,000원 주문을 놓고도 계산을 어디서 멈추느냐에 따라 “남는 돈”이 1,434원에서 3,104원까지 벌어집니다.</p>
+      <p>가격표를 정할 때 이 착각한 숫자를 쓰면 그 차이만큼이 그대로 마이너스로 돌아옵니다.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>소담분식 12,000원 주문에서 계산 방식을 바꿨을 때의 결과입니다. 실제 남는 돈은 1,543원입니다.</caption>
+          <thead>
+            <tr><th scope="col">계산 방식</th><th scope="col" class="num">계산한 남는 돈</th><th scope="col" class="num">실제와 차이</th><th scope="col">어디가 틀렸나</th></tr>
+          </thead>
+          <tbody>
+            <tr class="strong"><td>올바른 계산</td><td class="num">1,543원</td><td class="num">—</td><td>수수료 부가세 470원과 매출 부가세 1,091원을 모두 반영</td></tr>
+            <tr><td>수수료 부가세를 ‘이미 포함’으로 착각</td><td class="num">2,013원</td><td class="num">+470원</td><td>수수료·배달비 합계 4,696원의 10%를 빼지 않음</td></tr>
+            <tr><td>매출 부가세를 10%로 계산</td><td class="num">1,434원</td><td class="num">−109원</td><td>12,000 × 10% = 1,200원으로 과다 계산 (정답은 ÷11 = 1,091원)</td></tr>
+            <tr><td>부가세 포함 착각 + 매출 부가세 누락</td><td class="num">3,104원</td><td class="num">+1,561원</td><td>통장 입금을 7,304원으로 보고 매출 부가세도 빼지 않음</td></tr>
+            <tr><td>매입세액 ‘전액 환급’으로 계산</td><td class="num">2,013원</td><td class="num">+470원</td><td>환급은 일반과세자가 세금계산서를 받아 신고해야 돌려받는 돈</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>첫 번째 착각이 가장 흔합니다. 정산서 항목을 “수수료 4,696원” 한 덩어리로 옮겨 적으면서 부가세 470원을 잊는 것입니다.</p>
+      <p>두 번째는 “부가세니까 10%면 되겠지” 하고 주문금액에 0.1을 곱하는 경우입니다.</p>
+      <p>12,000원은 부가세가 포함된 가격이므로 부가세 몫은 12,000 ÷ 11 = 1,091원이고, 공급가액(부가세를 뺀 실제 판매가)은 10,909원입니다.</p>
+      <p>세 번째 착각은 두 실수가 겹친 것입니다.</p>
+      <p>통장에 들어온 6,834원에 470원을 다시 더해 7,304원이라 믿고, 여기서 재료비 4,200원만 빼서 3,104원이 남는다고 생각합니다. 실제의 두 배가 넘는 숫자입니다.</p>
+      <p>네 번째는 “어차피 나중에 돌려받으니 비용이 아니지 않느냐”는 마음이 만든 착각입니다. 돌려받는 것은 맞지만 조건과 시점이 있습니다.</p>
+
+      <h2>3. 그 착각이 메뉴 가격을 밀어내는 과정</h2>
+      <p>사장님이 3,104원이 남는다고 믿으면 “조금 싸게 해도 되겠다”는 생각이 듭니다.</p>
+      <p>12,000원을 10,500원으로 1,500원 내리면 실제 남는 돈은 358원까지 줄어듭니다.</p>
+      <p>여기에 신규 손님을 부르려고 사장님 부담 10% 할인 쿠폰(1,050원)을 걸면 주문금액 기준이 9,450원으로 낮아집니다.</p>
+      <p>그러면 한 건 팔 때마다 오히려 <strong>472원</strong>을 토해 내게 됩니다.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>착각한 마진(3,104원)을 믿고 가격과 할인을 정했을 때입니다. 재료 원가 4,200원, 1구간 7.8%, 결제 3.0%, 서울 배달비 3,400원, 일반과세 기준입니다.</caption>
+          <thead>
+            <tr><th scope="col">단계</th><th scope="col" class="num">주문금액</th><th scope="col" class="num">수수료·배달비 부가세 포함 차감</th><th scope="col" class="num">매출 부가세</th><th scope="col" class="num">남는 돈</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>정가 12,000원</td><td class="num">12,000원</td><td class="num">5,166원</td><td class="num">1,091원</td><td class="num">1,543원</td></tr>
+            <tr><td>10,500원으로 인하</td><td class="num">10,500원</td><td class="num">4,987원</td><td class="num">955원</td><td class="num">358원</td></tr>
+            <tr><td>인하 + 10% 쿠폰 (사장님 부담)</td><td class="num">9,450원</td><td class="num">4,863원</td><td class="num">859원</td><td class="num minus">−472원</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>할인 쿠폰을 걸면 주문금액이 내려가 중개이용료와 결제수수료, 부가세도 조금 줄어듭니다.</p>
+      <p>그래도 3,400원 배달비와 4,200원 재료비는 그대로라서, 9,450원짜리 주문에서는 매출 부가세까지 빼고 나면 472원이 모자랍니다.</p>
+      <p>배달의민족은 2026년 12월 1일부터 사장님이 부담한 배달팁 할인도 중개이용료와 결제정산수수료 산정에서 뺍니다. 쿠팡이츠도 판매자 부담 할인을 결제 수수료 기준 금액에서 뺍니다.</p>
+      <p>할인이 수수료를 조금 줄여 주긴 하지만, 재료비와 배달비를 줄여 주지는 않는다는 점이 핵심입니다.</p>
+      <p>같은 이유로 10,000원 이하 저가 메뉴는 배달에서 더 위험합니다.</p>
+      <p>3,400원 배달비는 주문금액과 상관없이 붙는 고정비라서, 주문금액이 작을수록 차감 비율이 급격히 올라갑니다.</p>
+      <p>소담분식 기준으로 12,000원은 차감률 43.1%였지만, 10% 쿠폰을 적용한 9,450원은 51.5%까지 올라갑니다.</p>
+
+      <h2>4. 수수료 부가세, 정말 돌려받을 수 있나</h2>
+      <p>배달앱이 떼어 간 부가세 470원은 일반과세자가 배달앱에서 세금계산서를 받아 두면 부가세 신고 때 매입세액으로 공제받습니다.</p>
+      <p>매입세액 공제는 사업하면서 낸 부가세를 내가 낼 부가세에서 빼 주는 제도입니다. 다만 “돌려받는다”는 말에는 세 가지 조건이 붙습니다.</p>
+      <ul>
+        <li><strong>신고 시점에 돌려받습니다.</strong> 그전까지는 통장에서 먼저 빠져나갑니다.</li>
+        <li><strong>현금으로 환급되는 것은 아닙니다.</strong> 매입세액 공제를 받아도 매출 부가세 1,091원과 상계(서로 빼고 계산)하므로 “470원이 현금으로 돌아온다”는 뜻이 아닙니다.</li>
+        <li><strong>간이과세자는 0.5%만 공제합니다.</strong> 매입 공급대가의 0.5%만 돌려받습니다.</li>
+      </ul>
+      <div class="table-wrap">
+        <table>
+          <caption>소담분식 12,000원 주문의 부가세 470원을 일반과세자와 간이과세자가 어떻게 처리하는지 비교했습니다.</caption>
+          <thead>
+            <tr><th scope="col">구분</th><th scope="col" class="num">수수료·배달비 부가세</th><th scope="col" class="num">공제(환급) 가능액</th><th scope="col">실제 부담</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>일반과세자</td><td class="num">470원</td><td class="num">470원 (세금계산서 수취 시)</td><td>신고 때 매입세액으로 공제</td></tr>
+            <tr><td>간이과세자</td><td class="num">470원</td><td class="num">약 23원 (공급대가 4,696 × 0.5%)</td><td class="num minus">약 447원 부담</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>간이과세는 매출이 작은 개인사업자에게 간단한 방식으로 부가세를 매기는 제도입니다.</p>
+      <p>간이과세자는 매출 부가세 계산도 다릅니다. 일반과세자처럼 주문금액을 11로 나누지 않고, 공급대가(부가세 포함 매출)에 업종별 부가가치율과 10%를 곱한 금액에서 매입 공제를 뺍니다.</p>
+      <p>부가가치율은 업종마다 다른 간이과세자의 세금 기준 비율로, 음식점·소매업은 15%입니다.</p>
+      <p>12,000원이면 매출 세액이 12,000 × 15% × 10% = 180원이고, 매입 공제 23원을 빼면 157원을 냅니다.</p>
+      <p>일반과세자의 매출 부가세 1,091원보다 작지만, 배달앱 수수료 부가세 470원은 거의 돌려받지 못합니다.</p>
+      <p>어느 유형이 유리한지는 매입 비중에 따라 달라집니다. 이 비교는 <a href="vat-card-set-aside-2026.html">통장 쪼개기 기준</a>과 <a href="delivery-settlement-2026.html">배달앱 실정산 구조</a>에서 더 자세히 다룹니다.</p>
+      <p>한 가지 더 확인할 것이 있습니다. 배달비 3,400원에 대한 부가세 340원도 매입세액 공제 대상입니다.</p>
+      <p>다만 배달앱이 배달비 항목의 세금계산서를 어떻게 발급하는지 사장님 포털에서 확인해야 합니다.</p>
+      <p>정산서에 부가세가 별도 행으로 찍혀 있으면 그 금액을 기준으로 장부에 적고, 같은 금액을 두 번 빼거나 빼지 않는 일이 없도록 하세요.</p>
+
+      <h2>5. 목표 남는 돈에서 가격을 역산하는 공식</h2>
+      <p>가격을 먼저 정하고 남는 돈을 나중에 보는 순서를 바꾸면 실수가 줄어듭니다.</p>
+      <p>재료 원가와 배달비, 수수료율을 먼저 넣고 “한 건에 얼마를 남길 것인가”를 정한 뒤 주문금액을 거꾸로 풉니다. 이런 계산을 역산이라고 합니다.</p>
+      <p>1구간 7.8%, 결제 3.0%, 부가세 별도, 서울 배달비 3,400원일 때 계수는 1 − 0.078 − 0.03 − 0.078×0.1 − 0.03×0.1 − 1/11 = 0.7903입니다.</p>
+      <p>이 0.7903이 주문금액 1원 중 실제로 남는 비율, 즉 계수입니다.</p>
+      <div class="formula">
+        필요 주문금액 = (목표 남는 돈 + 배달비 3,400원 + 배달비 부가세 340원 + 재료 원가) ÷ 0.7903<br>
+        <span class="muted">0.7903 = 1 − 중개이용료 7.8% − 결제수수료 3.0% − 수수료 부가세 1.08% − 매출 부가세 9.09%</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption>재료 원가 4,200원, 1구간 7.8%, 결제 3.0%, 서울 배달비 3,400원, 일반과세 기준으로 목표 남는 돈별 필요 배달 가격입니다.</caption>
+          <thead>
+            <tr><th scope="col" class="num">목표 남는 돈</th><th scope="col" class="num">필요 주문금액</th><th scope="col" class="num">권장 가격 (100원 단위)</th><th scope="col">현재 12,000원과 비교</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="num">1,543원</td><td class="num">12,000원</td><td class="num">12,000원</td><td>지금 가격 그대로</td></tr>
+            <tr><td class="num">2,000원</td><td class="num">12,578원</td><td class="num">12,600원</td><td class="num">+600원</td></tr>
+            <tr><td class="num">2,500원</td><td class="num">13,210원</td><td class="num">13,200원</td><td class="num">+1,200원</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>12,000원을 그대로 두고도 실수만 바로잡으면 1,543원을 지킬 수 있습니다.</p>
+      <p>목표를 2,000원으로 올리려면 12,600원, 2,500원을 남기려면 13,200원이 필요합니다.</p>
+      <p>반대로 쿠폰을 걸 때는 “쿠폰 후 주문금액”을 공식에 넣어야 합니다.</p>
+      <p>10% 쿠폰으로 주문금액이 10,800원이 된다면 정가 12,000원의 남는 돈은 1,543원에서 쿠폰 부담만큼 줄어듭니다.</p>
+      <p>마진노트 배달앱 정산 계산기의 ‘매장 판매와 같은 돈을 남기려면’ 칸은 이 역산을 대신해 줍니다.</p>
+      <p>매장 판매가와 카드 수수료율을 넣으면 배달 메뉴 가격이 얼마여야 같은 수익이 남는지 바로 보여 줍니다.</p>
+      <p>이 값을 참고해 배달 전용 가격을 따로 두고, 매장 가격과 섞이지 않게 메뉴를 분리하세요.</p>
+
+      <h2>6. 정산서와 가격표를 맞추는 순서</h2>
+      <ul>
+        <li><strong>정산서에서 실제 차감액을 먼저 봅니다.</strong> 요율표의 7.8%가 아니라 그 주문에서 빠진 중개이용료·결제수수료·배달비·부가세 네 줄의 합계를 확인합니다.</li>
+        <li><strong>계산기의 부가세 설정을 계약과 맞춥니다.</strong> ‘부가세 별도’ 계약이면 ‘별도 10% 추가’가 기본값이고, 정산서 차감액이 이미 부가세를 포함한 금액이면 ‘이미 포함’으로 바꿉니다. 이 한 칸이 470원 차이입니다.</li>
+        <li><strong>매출 부가세를 11로 나눠 따로 잡습니다.</strong> 손님이 낸 12,000원 중 1,091원은 내 돈이 아닙니다. 매출 통장에서 세금 통장으로 옮겨 두지 않으면 결국 가격을 낮춘 것과 같습니다.</li>
+        <li><strong>쿠폰·광고비는 건당으로 환산합니다.</strong> 사장님 부담 쿠폰은 그 금액만큼, 우리가게클릭 같은 광고비는 월 광고비 ÷ 월 주문 수로 나눠 건당 원가에 더합니다.</li>
+        <li><strong>간이과세자는 공제율 0.5%를 전제로 가격을 잡습니다.</strong> 수수료 부가세를 돌려받는 것을 전제로 가격을 낮추면 그만큼 손해입니다.</li>
+        <li><strong>가격을 바꿀 때는 역산으로 다시 확인합니다.</strong> 배달 구간이 2·3구간(6.8%)이나 4구간(2.0%)으로 내려가면 남는 돈이 늘지만, 구간은 3개월마다 바뀌므로 미리 깎지 않습니다.</li>
+      </ul>
+
+      <h2>배달 부가세 점검 체크리스트</h2>
+      <ul class="checklist">
+        <li><label><input type="checkbox"><span><b>정산서 차감액 확인</b> — 중개이용료·결제수수료·배달비·부가세 네 줄의 합계를 확인했나요?</span></label></li>
+        <li><label><input type="checkbox"><span><b>부가세 별도 10% 반영</b> — 수수료와 배달비 합계에 10%를 더한 금액으로 가격을 계산했나요?</span></label></li>
+        <li><label><input type="checkbox"><span><b>매출 부가세 10/110</b> — 매출 부가세를 주문금액 ÷ 11로 따로 떼어 두었나요?</span></label></li>
+        <li><label><input type="checkbox"><span><b>과세유형별 공제 확인</b> — 일반과세(세금계산서 매입 공제)와 간이과세(공급대가 0.5%) 중 내 유형의 실부담을 넣었나요?</span></label></li>
+        <li><label><input type="checkbox"><span><b>쿠폰·광고비 건당 반영</b> — 사장님 부담 쿠폰과 월 광고비를 주문 건당 금액으로 더했나요?</span></label></li>
+        <li><label><input type="checkbox"><span><b>목표 마진 역산</b> — 목표 남는 돈을 정하고 필요 주문금액을 역산해 가격을 정했나요?</span></label></li>
+      </ul>
+
+      <div class="faq">
+        <h4>자주 묻는 질문</h4>
+        <details>
+          <summary>수수료 부가세는 돌려받는데 왜 비용으로 빼나요?</summary>
+          <p>일반과세자는 배달앱 세금계산서로 매입세액 공제를 받지만, 신고 시점에 매출세액과 상계하는 방식이라 정산 당일 통장에서는 먼저 빠져나갑니다. 가격을 정할 때는 당장 통장에서 나가는 금액을 기준으로 잡아야 현금이 부족해지지 않습니다. 간이과세자는 공급대가의 0.5%만 공제되어 대부분 부담으로 남습니다.</p>
+        </details>
+        <details>
+          <summary>부가세 포함 판매가에도 배달앱 요율이 그대로 붙나요?</summary>
+          <p>네. 중개이용료와 결제정산수수료는 손님이 낸 주문금액(부가세 포함 가격)에 붙습니다. 그래서 공급가액만 보면 실제 부담률이 더 높아집니다. 12,000원 주문의 공급가액은 10,909원인데 중개이용료 936원은 공급가액의 8.58%에 해당합니다.</p>
+        </details>
+        <details>
+          <summary>배달비에도 부가세가 붙나요?</summary>
+          <p>배민배달·쿠팡이츠의 점주 부담 배달비는 부가세 별도로 공시되어 있습니다. 서울 1구간 3,400원이면 부가세 340원을 더해 3,740원이 빠집니다. 배달대행사를 직접 쓰는 가게배달은 대행사와의 계약 조건을 확인하세요.</p>
+        </details>
+        <details>
+          <summary>간이과세자도 매출 부가세를 주문금액 ÷ 11로 빼나요?</summary>
+          <p>아니요. 간이과세자는 공급대가에 업종별 부가가치율(음식점·소매업 15%)과 10%를 곱해 납부세액을 계산합니다. 12,000원 주문이면 매출 쪽 세액은 180원이고, 매입 세금계산서 공급대가의 0.5%를 공제합니다. 일반과세자의 ÷11 계산을 그대로 쓰면 오히려 남는 돈을 적게 보게 됩니다.</p>
+        </details>
+        <details>
+          <summary>계산기 결과와 정산서가 1~2% 다른 이유는?</summary>
+          <p>쿠팡이츠의 월말 구간 차액 환급, 수수료·배달비 부가세가 정산서에 포함돼 있는지, 사장님 부담 쿠폰과 배달팁 할인, 결제수단별 수수료율 차이, 별도로 빠지는 광고비 때문인 경우가 많습니다. 정산서에 찍힌 항목별 금액을 계산기에 하나씩 넣어 비교해 보세요.</p>
+        </details>
+      </div>
+
+      <div class="cta-box">
+        <div>
+          <h3>내 주문금액으로 부가세 포함 실수령액 계산하기</h3>
+          <p>주문금액, 중개·결제 수수료율, 배달비, 재료 원가와 부가세 설정을 넣으면 통장 입금액과 최종 남는 돈을 한 줄씩 보여 줍니다.</p>
+        </div>
+        <a href="../index.html#delivery">배달앱 정산 계산기 →</a>
+      </div>
+
+      <div class="assume">
+        <h4>이 글이 가정하는 것</h4>
+        <ul>
+          <li>2026년 12월 배민·쿠팡이츠 상생요금제 공시(1구간 7.8%, 서울 배달비 3,400원)와 신규 사업자 카드 결제정산수수료 3.00%를 기준으로 했습니다. 요율은 매출 구간과 계약에 따라 달라집니다.</li>
+          <li>소담분식은 설명을 위한 가상의 분식집이며, 배달 전용 판매가 12,000원·재료 원가율 35%·일반과세자·카드 결제 조건입니다.</li>
+          <li>수수료·배달비 부가세는 ‘별도 10% 추가’로 계산했고, 원 단위 반올림은 항목별로 처리했습니다. 실제 정산서는 플랫폼 계산 방식에 따라 1~2원 차이가 날 수 있습니다.</li>
+          <li>사장님 부담 쿠폰은 쿠폰 적용 후 주문금액에 수수료가 붙는 것으로 단순화했습니다. 광고비, 반품·취소, 멤버십 할인 부담은 계산에 넣지 않았습니다.</li>
+          <li>이 글은 일반 정보이며 세무·회계 자문이 아닙니다. 실제 신고는 세무 전문가와 확인하세요.</li>
+        </ul>
+      </div>
+
+      <h2>함께 보면 좋은 글</h2>
+      <div class="article-list">
+        <a class="article-card" href="delivery-settlement-2026.html">
+          <span class="tag">배달앱 정산</span>
+          <strong>배달앱 수수료·배달비·결제수수료 실정산 구조 총정리</strong>
+          <span class="desc">23,000원 치킨 한 마리 주문에서 실제로 빠지는 6,472원. 배민·쿠팡이츠·요기요 요율과 부가세까지 정산서처럼 계산합니다.</span>
+          <span class="more">글 읽기 →</span>
+        </a>
+        <a class="article-card" href="vat-card-set-aside-2026.html">
+          <span class="tag">세금·통장</span>
+          <strong>카드수수료·부가세 미리 떼어 놓는 사장님 통장 쪼개기 기준</strong>
+          <span class="desc">부가세는 내 돈이 아닙니다. 월 매출 1,800만 원 반찬가게를 기준으로 통장 다섯 개에 나눠 담는 비율을 정리했습니다.</span>
+          <span class="more">글 읽기 →</span>
+        </a>
+        <a class="article-card" href="store-bep-2026.html">
+          <span class="tag">손익분기</span>
+          <strong>월세·인건비 반영한 우리 매장 손익분기점(BEP) 매출 잡는 법</strong>
+          <span class="desc">대표 급여까지 고정비에 넣어야 진짜 본전이 보입니다. 국밥집 예시로 월·일 BEP 매출과 필요 주문 수를 계산합니다.</span>
+          <span class="more">글 읽기 →</span>
+        </a>
+      </div>
+
+      <p class="meta">최근 고친 날 2026. 12. 22. · 마진노트 (Margin Note) · <a href="index.html">정보 글 더 보기</a></p>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footbar">
+      <span><b>요율 기준</b>2026년 12월 · 국세청·카드사 공시</span>
+      <span><b>입력값</b>브라우저 안에서만 계산, 서버 전송 없음</span>
+      <span><b>마진노트</b>sgersg-cmd.github.io/margin-note</span>
+    </div>
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>마진노트</div>
+        <p>매장·배달·월 단위로 남는 돈을 계산하는 무료 도구입니다. 회원가입 없이, 입력값을 저장하지 않고 계산합니다.</p>
+      </div>
+      <nav class="footer-links" aria-label="사이트 안내">
+        <a href="../index.html">계산기</a>
+        <a href="../index.html#guides">계산식</a>
+        <a href="index.html">정보 글</a>
+        <a href="../about.html">소개</a>
+        <a href="../privacy.html">개인정보처리방침</a>
+        <a href="../contact.html">문의</a>
+      </nav>
+    </div>
+    <div class="footer-note">
+      <p>계산 결과는 참고용입니다. 실제 정산 금액과 세금은 계약 조건과 신고 내용에 따라 달라질 수 있으며, 세무 신고는 세무 전문가와 상담하세요.</p>
+      <p>© 2026 마진노트 · 최근 고친 날 2026. 12. 22.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
