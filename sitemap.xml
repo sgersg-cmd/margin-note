@@ -9,7 +9,7 @@
   </url>
   <url>
     <loc>https://sgersg-cmd.github.io/margin-note/guides/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -82,6 +82,12 @@
   <url>
     <loc>https://sgersg-cmd.github.io/margin-note/guides/min-wage-pension-hike-2027.html</loc>
     <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sgersg-cmd.github.io/margin-note/guides/vat-jan-final-return-checklist-2027.html</loc>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
