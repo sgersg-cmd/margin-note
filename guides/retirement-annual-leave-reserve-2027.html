@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>직원 퇴직금·연차수당 충당금 미리 계산하기 — 1년 이상 알바 포함 — 마진노트</title>
+<meta name="description" content="2027년 최저임금 10,700원 기준으로 주 15시간 이상 1년 이상 알바의 퇴직금·연차수당 충당금을 계산했습니다. 시간대별 월 적립액 표와 달모아제과 직원 3명의 충당액, 손익분기 반영법을 정리했습니다.">
+<meta name="theme-color" content="#FAF8F4">
+<link rel="canonical" href="https://sgersg-cmd.github.io/margin-note/guides/retirement-annual-leave-reserve-2027.html">
+<!-- 도메인을 구입하면 위 canonical과 아래 og:url의 주소를 실제 도메인으로 바꿔 주세요. -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="직원 퇴직금·연차수당 충당금 미리 계산하기 — 1년 이상 알바 포함 — 마진노트">
+<meta property="og:description" content="주 25시간 알바는 월 퇴직금 충당 116,229원, 연차 15일 802,500원. 직원 3명이면 매달 529,962원을 미리 쌓아야 합니다.">
+<meta property="og:url" content="https://sgersg-cmd.github.io/margin-note/guides/retirement-annual-leave-reserve-2027.html">
+<meta property="og:site_name" content="마진노트">
+<meta property="og:image" content="https://sgersg-cmd.github.io/margin-note/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="직원 퇴직금·연차수당 충당금 미리 계산하기 — 1년 이상 알바 포함 — 마진노트">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="직원 퇴직금·연차수당 충당금 미리 계산하기 — 1년 이상 알바 포함 — 마진노트">
+<meta name="twitter:description" content="주 25시간 알바는 월 퇴직금 충당 116,229원, 연차 15일 802,500원. 직원 3명이면 매달 529,962원을 미리 쌓아야 합니다.">
+<meta name="twitter:image" content="https://sgersg-cmd.github.io/margin-note/assets/og-image.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/Pretendard-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/Pretendard-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/Pretendard-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/style.css">
+
+<!-- Google AdSense: 심사 승인 뒤 아래 주석을 풀고 ca-pub-XXXXXXXXXXXXXXXX 를 본인 값으로 바꾸세요.
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+-->
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "직원 퇴직금·연차수당 충당금 미리 계산하기 — 1년 이상 알바 포함",
+  "description": "주 25시간 알바는 월 퇴직금 충당 116,229원, 연차 15일 802,500원. 직원 3명이면 매달 529,962원을 미리 쌓아야 합니다.",
+  "datePublished": "2026-12-31",
+  "dateModified": "2026-12-31",
+  "inLanguage": "ko",
+  "author": {
+    "@type": "Organization",
+    "name": "마진노트"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "마진노트"
+  },
+  "mainEntityOfPage": "https://sgersg-cmd.github.io/margin-note/guides/retirement-annual-leave-reserve-2027.html"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://sgersg-cmd.github.io/margin-note/guides/retirement-annual-leave-reserve-2027.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "마진노트",
+          "item": "https://sgersg-cmd.github.io/margin-note/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "정보 글",
+          "item": "https://sgersg-cmd.github.io/margin-note/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "퇴직금·연차수당 충당",
+          "item": "https://sgersg-cmd.github.io/margin-note/guides/retirement-annual-leave-reserve-2027.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sgersg-cmd.github.io/margin-note/guides/retirement-annual-leave-reserve-2027.html#faq",
+      "inLanguage": "ko",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "1년 이상 일한 알바도 퇴직금을 줘야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네. 계속 근로기간이 1년 이상이고 4주를 평균해 주 15시간 이상 일했다면 퇴직금을 지급해야 합니다. 상시 5인 미만 사업장에도 적용됩니다. 주 15시간 미만이라도 4주 소정근로시간이 60시간 이상이면 대상이 될 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "퇴직금은 어떻게 계산하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "퇴직 전 3개월 동안 받은 임금 총액을 그 기간 총일수로 나눠 1일 평균임금을 구하고, 여기에 30일과 계속근로일수를 곱한 뒤 365로 나눕니다. 평균임금이 통상임금보다 적으면 통상임금을 기준으로 합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "연차수당은 어떻게 계산하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "쓰지 못한 연차 일수에 통상시급과 1일 소정근로시간을 곱합니다. 취업규칙에서 평균임금으로 정했다면 그 기준을 따릅니다. 주 25시간 알바가 일급 53,500원이고 5일을 남겼다면 267,500원입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "상시 5인 미만 가게도 연차수당을 줘야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "근로기준법의 연차유급휴가는 상시 5명 이상 사업장에 적용됩니다. 5인 미만은 법정 의무가 없지만, 근로계약·취업규칙에서 연차를 주기로 정했다면 그대로 지급해야 합니다. 퇴직금과 주휴수당은 5인 미만에도 적용됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "퇴직금을 늦게 주면 어떻게 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "퇴직일부터 14일 안에 지급해야 하고, 특별한 사정이 있으면 당사자 합의로 미룰 수 있습니다. 기한을 넘기면 지급하는 날까지 연 20%의 지연이자를 더해야 합니다. 합의로 기일을 늘려도 지연이자까지 면해지지는 않습니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <a class="brand" href="../index.html">
+      <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="word">마진노트<em>.</em></span>
+      <span class="latin">Margin Note</span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="../index.html"><span class="lg">계산기</span><span class="sm">계산기</span></a>
+      <a href="../index.html#guides"><span class="lg">계산식</span><span class="sm">계산식</span></a>
+      <a href="index.html" class="on"><span class="lg">정보 글</span><span class="sm">정보 글</span></a>
+      <a href="../about.html"><span class="lg">소개</span><span class="sm">소개</span></a>
+      <a href="../contact.html"><span class="lg">문의</span><span class="sm">문의</span></a>
+    </nav>
+    <span class="asof">2026.12 요율</span>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap page">
+    <nav class="crumb" aria-label="현재 위치">
+      <a href="../index.html">마진노트</a><span>›</span><a href="index.html">정보 글</a><span>›</span>퇴직금·연차수당 충당
+    </nav>
+    <p class="eyebrow">직원 충당금 · 퇴직금·연차수당</p>
+    <h1>직원 퇴직금·연차수당 충당금<br>미리 계산하기 — 1년 이상 알바 포함</h1>
+    <p class="lead">퇴직금과 연차수당은 정규직만의 몫이 아닙니다. 1년 이상 계속 근로하고 주 15시간 이상 일한 알바도 퇴직금 대상이고, 상시 5인 이상 가게라면 연차수당도 줘야 합니다. 2027년 최저임금 기준으로 주당 시간별 월 적립액과 달모아제과 직원 세 명의 충당액을 계산했습니다.</p>
+    <p class="byline">기준일 2026. 12. 31. · 2027년 최저임금·근로법령 기준 · 읽는 데 약 8분</p>
+
+    <div class="prose wide">
+<div class="tldr">
+        <p class="tldr-h">3줄 요약</p>
+        <ul>
+          <li><strong>1년 이상·주 15시간 이상 알바도 퇴직금 대상</strong>입니다. 5인 미만 가게에도 적용됩니다. 퇴직금 = 1일 평균임금 × 30일 × 재직일수 ÷ 365.</li>
+          <li><strong>2027년 최저시급 주 25시간 알바</strong>는 월 급여 1,394,745원, 퇴직금 충당 116,229원, 연차 15일 802,500원입니다. 1년이면 퇴직금 1,379,418원이 쌓입니다.</li>
+          <li><strong>달모아제과 직원 3명</strong>은 매달 529,962원을 미리 쌓아야 합니다. 공헌이익률 60%면 월 매출 883,270원어치를 더 팔아야 메우는 돈입니다.</li>
+        </ul>
+      </div>
+      <h2>퇴직금과 연차수당, 내 가게도 해당될까</h2>
+      <p>퇴직금과 연차수당은 정규직만의 이야기가 아닙니다. 조건만 맞으면 시간제 알바도 똑같이 받습니다.</p>
+      <p>퇴직금은 1년 이상 계속 근로하고 4주를 평균해 주 15시간 이상 일한 근로자에게 지급합니다(근로자퇴직급여 보장법 제4조·제8조).</p>
+      <p>연차유급휴가는 상시 근로자 5명 이상 사업장에서, 4주 평균 주 15시간 이상 일한 근로자에게 적용됩니다(근로기준법 제11조·제18조·제60조).</p>
+      <p>두 제도의 적용 기준이 서로 다르니, 아래 표로 먼저 갈라 놓고 보겠습니다.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>퇴직금과 연차유급휴가의 적용 조건입니다(근로자퇴직급여 보장법, 근로기준법 제11조·제60조).</caption>
+          <thead>
+            <tr><th scope="col">구분</th><th scope="col">퇴직금</th><th scope="col">연차유급휴가</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>근로기간</td><td>1년 이상 계속 근로</td><td>1년 미만은 월 개근 시 1일, 1년 이상은 15일</td></tr>
+            <tr><td>근로시간</td><td>4주 평균 주 15시간 이상</td><td>4주 평균 주 15시간 이상</td></tr>
+            <tr><td>사업장 규모</td><td>5인 미만도 적용</td><td>상시 5명 이상 (5인 미만은 법정 의무 없음)</td></tr>
+            <tr class="strong"><td>지급 기한</td><td>퇴직일부터 14일 이내</td><td>퇴직 시 14일 이내, 미사용분 소멸시효 3년</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>5인 미만 가게도 퇴직금과 주휴수당은 줘야 합니다. 연차는 법으로 정한 의무가 없지만, 근로계약이나 취업규칙에 적었다면 그대로 지켜야 합니다.</p>
+      <p>주 15시간 미만이라도 4주 소정근로시간이 60시간 이상이면 퇴직금 대상이 될 수 있으니, 짧게 쓰는 알바도 근무표를 남겨 두세요.</p>
+
+      <h2>퇴직금은 이 세 줄로 계산합니다</h2>
+      <p>퇴직금은 근속 기간 전체의 월급을 더하는 방식이 아니라, 퇴직 직전 3개월의 평균임금을 기준으로 계산합니다.</p>
+      <p>1일 평균임금은 퇴직하기 전 3개월 동안 받은 임금 총액을 그 기간의 총일수로 나눈 금액입니다(근로기준법 제2조).</p>
+      <div class="formula">
+        1일 평균임금 = 퇴직 전 3개월 임금 총액 ÷ 그 기간 총일수<br>
+        퇴직금 = 1일 평균임금 × 30일 × 계속근로일수 ÷ 365<br>
+        <span class="muted">평균임금이 통상임금보다 적으면 통상임금을 평균임금으로 씁니다.</span>
+      </div>
+      <p>2027년 최저시급으로 주 25시간 일한 알바가 2026년 7월 1일 입사해 2027년 6월 30일 퇴사한다고 가정합니다.</p>
+      <p>최근 3개월(2027년 4월 1일~6월 30일, 91일) 월급 1,394,745원을 세 달 받았으니 임금 총액은 4,184,235원입니다.</p>
+      <p>4,184,235원 ÷ 91일 = 1일 평균임금 45,981원, 여기에 30일과 365일을 곱하면 퇴직금은 <strong>1,379,418원</strong>입니다.</p>
+      <p>같은 조건으로 2년(730일) 일했다면 1일 평균임금 45,981원 그대로, 퇴직금은 두 배인 2,758,836원이 됩니다. 근속이 길수록 그만큼 쌓입니다.</p>
+      <p>퇴직 전 3개월이 92일인 분기(6월~8월)에 퇴직하면 같은 월급이라도 1일 평균임금이 45,481원으로 조금 낮아집니다.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>주 25시간 알바(2027년 월급 1,394,745원)의 근속별 퇴직금 예시입니다. 퇴직 전 3개월(4~6월, 91일)을 기준으로 했습니다.</caption>
+          <thead>
+            <tr><th scope="col">근속</th><th scope="col" class="num">계속근로일수</th><th scope="col" class="num">1일 평균임금</th><th scope="col" class="num">퇴직금</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1년</td><td class="num">365일</td><td class="num">45,981원</td><td class="num">1,379,418원</td></tr>
+            <tr class="strong"><td>2년</td><td class="num">730일</td><td class="num">45,981원</td><td class="num">2,758,836원</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>매달 쌓아 둘 금액은 간단하게 월 급여 ÷ 12로 잡습니다. 1,394,745원 ÷ 12 = 116,229원입니다.</p>
+      <p>정확한 퇴직금은 3개월 평균임금과 실제 근속일수로 달라지므로, 매달 어림값을 적립하고 퇴직 전에 정산하면 됩니다.</p>
+
+      <h2>2027년 최저임금 기준 주당 시간별 월 적립액</h2>
+      <p>2027년 최저시급 10,700원을 기준으로 주당 근무시간별 월 급여, 퇴직금 충당, 연차수당을 한 표에 담았습니다.</p>
+      <p>연차수당은 통상임금(일급)에 남은 연차 일수를 곱해 계산합니다. 아래 표는 1년 이상 근속해 연차 15일이 생긴 경우입니다.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>2027년 최저시급 10,700원, 주 40시간은 월 환산 209시간 기준입니다. 일급은 통상시급 × 1일 소정근로시간, 연차수당은 일급 × 15일입니다.</caption>
+          <thead>
+            <tr><th scope="col">주당 시간</th><th scope="col" class="num">1일 소정근로</th><th scope="col" class="num">월 급여</th><th scope="col" class="num">월 퇴직금 충당 (÷12)</th><th scope="col" class="num">연차 15일 수당</th><th scope="col" class="num">월 연차 충당 (÷12)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>15시간 (주 3일)</td><td class="num">5시간</td><td class="num">836,847원</td><td class="num">69,737원</td><td class="num">802,500원</td><td class="num">66,875원</td></tr>
+            <tr><td>20시간 (주 5일)</td><td class="num">4시간</td><td class="num">1,115,796원</td><td class="num">92,983원</td><td class="num">642,000원</td><td class="num">53,500원</td></tr>
+            <tr><td>25시간 (주 5일)</td><td class="num">5시간</td><td class="num">1,394,745원</td><td class="num">116,229원</td><td class="num">802,500원</td><td class="num">66,875원</td></tr>
+            <tr><td>30시간 (주 5일)</td><td class="num">6시간</td><td class="num">1,673,694원</td><td class="num">139,474원</td><td class="num">963,000원</td><td class="num">80,250원</td></tr>
+            <tr class="strong"><td>40시간 (주 5일)</td><td class="num">8시간</td><td class="num">2,236,300원</td><td class="num">186,358원</td><td class="num">1,284,000원</td><td class="num">107,000원</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>주 25시간 알바 한 명이면 매달 퇴직금 116,229원과 연차 충당 66,875원을 합쳐 183,104원을 쌓아야 합니다.</p>
+      <p>급여만 보고 "월 139만 원이면 된다"고 생각하면, 1년 뒤에 100만 원이 넘는 퇴직금과 쓰지 않은 연차수당이 한꺼번에 나옵니다.</p>
+      <p>연차를 쓰게 해서 연차수당을 줄이는 것이 가장 좋은 방법입니다. 연차 사용 촉진 제도를 서면으로 하면 미사용분 보상 의무를 피할 수 있습니다.</p>
+
+      <h2>연차수당은 며칠 분인가 — 근속연수별 표</h2>
+      <p>연차 일수는 근속 연수에 따라 늘어납니다. 1년 미만은 1개월 개근할 때마다 1일씩 최대 11일이고, 1년 이상은 15일입니다.</p>
+      <p>3년 이상 계속 근로하면 최초 1년을 넘는 근속 2년마다 1일이 더해지고, 최대 25일입니다(근로기준법 제60조).</p>
+      <div class="table-wrap">
+        <table>
+          <caption>근속연수별 연차유급휴가 일수입니다(근로기준법 제60조). 1년 미만 기간은 월 개근 시 1일, 최대 11일입니다.</caption>
+          <thead>
+            <tr><th scope="col">근속</th><th scope="col" class="num">연차 일수</th><th scope="col">비고</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1년 미만</td><td class="num">월 1일 (최대 11일)</td><td>1개월 근로를 마친 다음 날 발생</td></tr>
+            <tr><td>1년</td><td class="num">15일</td><td>1년간 출근율 80% 이상</td></tr>
+            <tr><td>2년</td><td class="num">15일</td><td>—</td></tr>
+            <tr><td>3~4년</td><td class="num">16일</td><td>2년마다 1일 가산</td></tr>
+            <tr><td>5~6년</td><td class="num">17일</td><td>—</td></tr>
+            <tr><td>7~8년</td><td class="num">18일</td><td>—</td></tr>
+            <tr class="strong"><td>21년 이상</td><td class="num">25일</td><td>최대 한도</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>연차수당은 쓰지 못한 연차 일수 × 통상시급 × 1일 소정근로시간으로 계산합니다. 취업규칙에 평균임금으로 정했다면 그 기준을 따릅니다.</p>
+      <p>예를 들어 주 25시간 알바(일급 53,500원)가 1년 동안 15일 중 10일을 쓰고 5일을 남겼다면 연차수당은 53,500원 × 5일 = 267,500원입니다.</p>
+      <p>연차는 발생한 해가 지나면 소멸합니다. 다만 사용자의 귀책사유로 쓰지 못했다면 소멸하지 않고, 연차수당 청구권은 소멸한 다음 날부터 3년간 행사할 수 있습니다.</p>
+
+      <h2>달모아제과 직원 세 명의 월 충당액</h2>
+      <p>동네 제과점 <strong>달모아제과</strong>가 직원 세 명을 쓴다고 가정합니다. 정규직 1명, 알바 A(주 25시간, 1년 2개월), 알바 B(주 15시간, 6개월)입니다.</p>
+      <p>2027년 최저시급으로 계약하고, 정규직은 2년 차로 연차 15일이 생긴다고 봤습니다.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>달모아제과의 2027년 월 충당액 예시입니다. 금액은 설명을 위한 가상의 숫자입니다.</caption>
+          <thead>
+            <tr><th scope="col">직원</th><th scope="col">조건</th><th scope="col" class="num">월 급여</th><th scope="col" class="num">퇴직금 충당</th><th scope="col" class="num">연차 충당</th><th scope="col" class="num">월 충당 합계</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>정규직</td><td>주 40시간, 2년 차</td><td class="num">2,236,300원</td><td class="num">186,358원</td><td class="num">107,000원</td><td class="num">293,358원</td></tr>
+            <tr><td>알바 A</td><td>주 25시간, 1년 2개월</td><td class="num">1,394,745원</td><td class="num">116,229원</td><td class="num">66,875원</td><td class="num">183,104원</td></tr>
+            <tr><td>알바 B</td><td>주 15시간, 6개월</td><td class="num">836,847원</td><td class="num">0원</td><td class="num">53,500원</td><td class="num">53,500원</td></tr>
+            <tr class="strong"><td>합계</td><td>3명</td><td class="num">4,467,892원</td><td class="num">302,587원</td><td class="num">227,375원</td><td class="num">529,962원</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>정규직은 월 293,358원, 알바 A는 183,104원, 알바 B는 53,500원입니다. 셋을 합치면 매달 529,962원, 연 6,359,544원입니다.</p>
+      <p>알바 B 연차 충당 53,500원은 1년 미만 기간에 매월 개근하면 1일씩 생기는 연차(최대 11일, 588,500원)를 월로 나눈 값입니다.</p>
+      <p>달모아제과가 매달 53만 원을 따로 빼 두지 않고 있다면, 퇴직 시점에 목돈이 한꺼번에 나가면서 통장 잔고가 흔들립니다.</p>
+
+      <h2>1년 미만 알바는 어디까지 챙기나</h2>
+      <p>1년 미만 알바는 퇴직금은 없지만, 연차와 주휴수당은 챙겨야 합니다. 1개월을 개근하면 다음 달에 1일의 연차가 생깁니다.</p>
+      <p>예를 들어 2027년 1월 1일 입사한 주 15시간 알바가 6월 30일까지 개근했다면 6일의 연차가 발생합니다. 일급 53,500원 기준 321,000원입니다.</p>
+      <p>주휴수당은 주 15시간 이상 일하고 소정근로일을 개근하면 매주 붙습니다. 월 급여 836,847원에는 주휴수당이 이미 들어 있습니다.</p>
+      <p>1년을 채워 퇴직하는 알바는 1년째 되는 날 15일의 연차가 생기지만, 그날 바로 퇴사하면 15일 연차수당은 받지 못합니다. 하루 더 근무하고 퇴사해야 합니다(고용노동부 행정해석).</p>
+
+      <h2>충당금을 고정비에 넣으면 손익분기가 바뀝니다</h2>
+      <p>퇴직금과 연차수당 충당은 매달 꾸준히 쌓이는 비용이라 고정비에 가깝습니다. 월 급여만 고정비에 넣으면 BEP를 낮게 잡습니다.</p>
+      <div class="formula">
+        월 충당액 = 퇴직금 충당(월 급여 ÷ 12) + 연차 충당(연차수당 ÷ 12)<br>
+        달모아제과 = 302,587원 + 227,375원 = 529,962원<br>
+        필요 추가 매출 = 월 충당액 ÷ 공헌이익률<br>
+        = 529,962원 ÷ 60% = 883,270원
+      </div>
+      <p>공헌이익률 60%인 가게라면 매달 883,270원을 더 팔아야 이 충당금을 메운다는 뜻입니다. 하루(26일 영업) 33,972원입니다.</p>
+      <p>대표 급여 300만 원을 고정비에 넣는 것과 같은 원리로, 직원 충당금도 미리 비용에 넣고 손익분기를 계산해야 합니다.</p>
+      <p>충당금을 빼고 계산한 BEP와 넣고 계산한 BEP는 하루 판매량 기준으로 몇 건씩 차이가 납니다. 가격을 정하기 전에 먼저 반영하세요.</p>
+
+      <h2>지급 기한과 지연이자</h2>
+      <p>퇴직금과 연차수당은 퇴직일부터 14일 안에 지급해야 합니다. 당사자끼리 합의하면 지급 기일을 늦출 수 있습니다(근로자퇴직급여 보장법 제9조).</p>
+      <p>14일 안에 주지 않으면 그다음 날부터 지급하는 날까지 연 20%의 지연이자를 더해야 합니다(근로기준법 제37조·시행령 제17조).</p>
+      <p>100만 원 퇴직금을 한 달 늦게 주면 지연이자만 약 16,438원이 붙습니다. 합의로 기일을 늘려도 지연이자까지 면해지지는 않습니다.</p>
+      <p>퇴직금은 본인이 요청하면 법정 사유(무주택자 주택 구입, 전세금 마련 등)에 한해 중간정산할 수 있습니다. 사유 없이 중간정산을 해 주면 나중에 퇴직금 문제가 됩니다.</p>
+      <p>임금대장, 근로계약서, 휴가 서류는 3년간 보관해야 합니다(근로기준법 제42조). 퇴직금을 중간정산했다면 그 증빙은 퇴직 후 5년까지 보관하세요. 연차수당은 소멸시효가 3년이라 분쟁이 늦게 찾아옵니다.</p>
+
+      <h2>직원 퇴직금·연차수당 충당 체크리스트</h2>
+      <ul class="checklist">
+        <li><label><input type="checkbox"><span><b>대상 확인</b> — 1년 이상·주 15시간 이상 알바가 퇴직금 대상에 들어 있나요?</span></label></li>
+        <li><label><input type="checkbox"><span><b>월 급여 ÷ 12</b> — 퇴직금 충당을 매달 비용으로 잡아 두었나요?</span></label></li>
+        <li><label><input type="checkbox"><span><b>연차 일수</b> — 직원별 근속연수와 남은 연차 일수를 기록하고 있나요?</span></label></li>
+        <li><label><input type="checkbox"><span><b>연차 사용 촉진</b> — 연차를 쓰도록 서면으로 촉구했나요?</span></label></li>
+        <li><label><input type="checkbox"><span><b>지급 기한</b> — 퇴직일부터 14일 안에 퇴직금·연차수당을 지급할 준비가 됐나요?</span></label></li>
+        <li><label><input type="checkbox"><span><b>BEP 반영</b> — 충당금을 고정비에 넣어 손익분기점을 다시 계산했나요?</span></label></li>
+      </ul>
+
+      <div class="faq">
+        <h4>자주 묻는 질문</h4>
+        <details>
+          <summary>1년 이상 일한 알바도 퇴직금을 줘야 하나요?</summary>
+          <p>네. 계속 근로기간이 1년 이상이고 4주를 평균해 주 15시간 이상 일했다면 퇴직금을 지급해야 합니다. 상시 5인 미만 사업장에도 적용됩니다. 주 15시간 미만이라도 4주 소정근로시간이 60시간 이상이면 대상이 될 수 있습니다.</p>
+        </details>
+        <details>
+          <summary>퇴직금은 어떻게 계산하나요?</summary>
+          <p>퇴직 전 3개월 동안 받은 임금 총액을 그 기간 총일수로 나눠 1일 평균임금을 구하고, 여기에 30일과 계속근로일수를 곱한 뒤 365로 나눕니다. 평균임금이 통상임금보다 적으면 통상임금을 기준으로 합니다.</p>
+        </details>
+        <details>
+          <summary>연차수당은 어떻게 계산하나요?</summary>
+          <p>쓰지 못한 연차 일수에 통상시급과 1일 소정근로시간을 곱합니다. 취업규칙에서 평균임금으로 정했다면 그 기준을 따릅니다. 주 25시간 알바가 일급 53,500원이고 5일을 남겼다면 267,500원입니다.</p>
+        </details>
+        <details>
+          <summary>상시 5인 미만 가게도 연차수당을 줘야 하나요?</summary>
+          <p>근로기준법의 연차유급휴가는 상시 5명 이상 사업장에 적용됩니다. 5인 미만은 법정 의무가 없지만, 근로계약·취업규칙에서 연차를 주기로 정했다면 그대로 지급해야 합니다. 퇴직금과 주휴수당은 5인 미만에도 적용됩니다.</p>
+        </details>
+        <details>
+          <summary>퇴직금을 늦게 주면 어떻게 되나요?</summary>
+          <p>퇴직일부터 14일 안에 지급해야 하고, 특별한 사정이 있으면 당사자 합의로 미룰 수 있습니다. 기한을 넘기면 지급하는 날까지 연 20%의 지연이자를 더해야 합니다. 합의로 기일을 늘려도 지연이자까지 면해지지는 않습니다.</p>
+        </details>
+      </div>
+
+      <div class="cta-box">
+        <div>
+          <h3>직원 충당금을 고정비에 넣고 손익분기 계산하기</h3>
+          <p>퇴직금·연차수당 충당액을 손익분기 계산기의 고정비에 더하면, 이 충당금을 메우는 데 하루에 몇 건을 더 팔아야 하는지 바로 나옵니다.</p>
+        </div>
+        <a href="../index.html#bep">손익분기 계산기 →</a>
+      </div>
+
+      <div class="assume">
+        <h4>이 글이 가정하는 것</h4>
+        <ul>
+          <li>2027년 최저시급 10,700원(고용노동부고시 제2026-60호)과 주 40시간 월 환산 209시간을 기준으로 했습니다.</li>
+          <li>퇴직금·연차 규정은 근로자퇴직급여 보장법 제4조·제8조·제9조, 근로기준법 제60조·제37조와 같은 법 시행령 제17조를 기준으로 했습니다.</li>
+          <li>퇴직금 예시는 주 25시간 알바가 2027년 월급 1,394,745원을 3개월 받고 퇴직하는 조건이며, 퇴직 전 3개월(4~6월)이 91일인 경우를 기준으로 했습니다. 3개월이 92일인 분기에는 1일 평균임금이 45,481원으로 계산됩니다.</li>
+          <li>달모아제과와 직원 세 명은 설명을 위한 가상의 사례이고, 연차 충당은 1년 이상 직원 15일·1년 미만 직원 월 1일 기준입니다.</li>
+          <li>이 글은 일반 정보이며 노무 자문이 아닙니다. 개별 직원의 퇴직금·연차 계산은 공인노무사나 관할 지방노동관서에 확인하세요.</li>
+        </ul>
+      </div>
+
+      <h2>함께 보면 좋은 글</h2>
+      <div class="article-list">
+        <a class="article-card" href="part-time-insurance-vs-freelancer-2026.html">
+          <span class="tag">인건비·신고</span>
+          <strong>알바 4대보험 vs 3.3% 프리랜서 신고·인건비 실제 차이</strong>
+          <span class="desc">월 134만 원을 줘도 상용직은 160만 원, 프리랜서는 134만 원. 2026년 4대보험 요율과 ‘가짜 3.3%’ 소급 위험까지 비교합니다.</span>
+          <span class="more">글 읽기 →</span>
+        </a>
+        <a class="article-card" href="weekly-holiday-pay-2026.html">
+          <span class="tag">인건비</span>
+          <strong>주휴수당 포함 알바 시급 실제 인건비 계산법 (2026년 최저임금 기준)</strong>
+          <span class="desc">최저시급 10,320원이 실제로는 시간당 13,721원이 됩니다. 주휴수당과 사업주 4대보험까지 더한 진짜 인건비.</span>
+          <span class="more">글 읽기 →</span>
+        </a>
+        <a class="article-card" href="store-bep-2026.html">
+          <span class="tag">손익분기</span>
+          <strong>월세·인건비 반영한 우리 매장 손익분기점(BEP) 매출 잡는 법</strong>
+          <span class="desc">대표 급여까지 고정비에 넣어야 진짜 본전이 보입니다. 국밥집 예시로 월·일 BEP 매출과 필요 주문 수를 계산합니다.</span>
+          <span class="more">글 읽기 →</span>
+        </a>
+      </div>
+
+      <p class="meta">최근 고친 날 2026. 12. 31. · 마진노트 (Margin Note) · <a href="index.html">정보 글 더 보기</a></p>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footbar">
+      <span><b>요율 기준</b>2026년 12월 · 국세청·카드사 공시</span>
+      <span><b>입력값</b>브라우저 안에서만 계산, 서버 전송 없음</span>
+      <span><b>마진노트</b>sgersg-cmd.github.io/margin-note</span>
+    </div>
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>마진노트</div>
+        <p>매장·배달·월 단위로 남는 돈을 계산하는 무료 도구입니다. 회원가입 없이, 입력값을 저장하지 않고 계산합니다.</p>
+      </div>
+      <nav class="footer-links" aria-label="사이트 안내">
+        <a href="../index.html">계산기</a>
+        <a href="../index.html#guides">계산식</a>
+        <a href="index.html">정보 글</a>
+        <a href="../about.html">소개</a>
+        <a href="../privacy.html">개인정보처리방침</a>
+        <a href="../contact.html">문의</a>
+      </nav>
+    </div>
+    <div class="footer-note">
+      <p>계산 결과는 참고용입니다. 실제 정산 금액과 세금은 계약 조건과 신고 내용에 따라 달라질 수 있으며, 세무 신고는 세무 전문가와 상담하세요.</p>
+      <p>© 2026 마진노트 · 최근 고친 날 2026. 12. 31..</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
